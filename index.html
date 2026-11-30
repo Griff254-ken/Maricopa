@@ -239,7 +239,7 @@ footer b{color:#fff}
       <div><em aria-hidden="true">🕒</em><p><b>Opening hours</b><span id="cHrs"></span></p></div>
       <a class="btn" id="cDir" href="#" target="_blank" rel="noopener">Get directions</a>
     </div>
-    <div class="map"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1735.6582089470091!2d35.25894313676509!3d0.468332237930773!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1780ff005478dedd%3A0x1b873ed13db90e02!2sMaricopa%20Concerete%20and%20Allied%20Products!5e1!3m2!1sen!2ske!4v1796022845153!5m2!1sen!2ske" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    <div class="map"><iframe id="mapFrame" title="Map showing Maricopa Concrete and Allied" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1735.6582089470091!2d35.25894313676509!3d0.468332237930773!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1780ff005478dedd%3A0x1b873ed13db90e02!2sMaricopa%20Concerete%20and%20Allied%20Products!5e1!3m2!1sen!2ske!4v1796022845153!5m2!1sen!2ske" width="600" height="450" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
   </div>
 </div></section>
 
@@ -273,11 +273,11 @@ footer b{color:#fff}
 'use strict';
 /* =====================================================================
    EDIT YOUR BUSINESS DETAILS HERE
-   The map and the "Get directions" button use MAP_QUERY, so make it your
-   exact address or business name as it appears on Google Maps.
+   The map itself is the Google Maps embed in the HTML (id="mapFrame").
+   MAP_QUERY is only used for the "Get directions" button.
    ===================================================================== */
 const SITE = {
-  MAP_QUERY: "Eldoret, Uasin Gishu County, Kenya",
+  MAP_QUERY: "Maricopa Concerete and Allied Products, Eldoret, Kenya",
   ADDRESS:   "Eldoret, Uasin Gishu County, Kenya",
   PHONE:     "+254 700 000 000",
   EMAIL:     "immaculate.tallam@gmail.com",
@@ -285,14 +285,15 @@ const SITE = {
 };
 
 const $ = s => document.querySelector(s);
+const setText = (s, t) => { const e = $(s); if (e) e.textContent = t; };
+const setLink = (s, t, h) => { const e = $(s); if (e) { e.textContent = t; e.href = h; } };
 const q = encodeURIComponent(SITE.MAP_QUERY);
-$("#mapFrame").src = "https://www.google.com/maps?q=" + q + "&output=embed";
-$("#cDir").href = "https://www.google.com/maps/dir/?api=1&destination=" + q;
-$("#cAddr").textContent = SITE.ADDRESS;
-$("#cHrs").textContent = SITE.HOURS;
-const tel = $("#cTel"); tel.textContent = SITE.PHONE; tel.href = "tel:" + SITE.PHONE.replace(/[^\d+]/g, "");
-const ml = $("#cMail"); ml.textContent = SITE.EMAIL; ml.href = "mailto:" + SITE.EMAIL;
-$("#yr").textContent = new Date().getFullYear();
+setLink("#cDir", "Get directions", "https://www.google.com/maps/dir/?api=1&destination=" + q);
+setText("#cAddr", SITE.ADDRESS);
+setText("#cHrs", SITE.HOURS);
+setLink("#cTel", SITE.PHONE, "tel:" + SITE.PHONE.replace(/[^\d+]/g, ""));
+setLink("#cMail", SITE.EMAIL, "mailto:" + SITE.EMAIL);
+setText("#yr", new Date().getFullYear());
 
 /* highlight current section in the menu */
 const links = [...document.querySelectorAll("nav a")];
