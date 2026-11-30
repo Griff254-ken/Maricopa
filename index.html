@@ -350,20 +350,16 @@ footer a:hover{color:#fdba74}
 
 <script>
 'use strict';
-/* =====================================================================
-   EDIT YOUR BUSINESS DETAILS HERE
-   The map itself is the Google Maps embed in the HTML (id="mapFrame").
-   MAP_QUERY is only used for the "Get directions" button.
-   ===================================================================== */
+
 const SITE = {
   MAP_QUERY: "Maricopa Concerete and Allied Products, Eldoret, Kenya",
   ADDRESS:   "Eldoret, Uasin Gishu County, Kenya",
   PHONE:     "0700 190 729",
   TEL:       "+254700190729",
   /* Replace with your real page links */
-  FACEBOOK:  "https://www.facebook.com/",
-  INSTAGRAM: "https://www.instagram.com/",
-  X:         "https://x.com/",
+  FACEBOOK:  "https://www.facebook.com/maricopaconcreteeldoret",
+  INSTAGRAM: "https://www.instagram.com/maricopaconcreteeldoret",
+  X:         "https://x.com/maricopaconcreteeldoret",
   EMAIL:     "immaculate.tallam@gmail.com",
   HOURS:     "Mon to Sat: 7:00am to 6:00pm"
 };
@@ -384,7 +380,7 @@ setText("#fHrs", SITE.HOURS);
 setLink("#cMail", SITE.EMAIL, "mailto:" + SITE.EMAIL);
 setText("#yr", new Date().getFullYear());
 
-/* theme toggle (remembers the choice) */
+
 const root = document.documentElement, tg = $("#tg");
 const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
 const paint = () => { if (tg) tg.textContent = isDark() ? "☀️" : "🌙"; };
