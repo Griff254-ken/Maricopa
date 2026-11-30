@@ -23,9 +23,6 @@
   --ease:cubic-bezier(.22,1,.36,1);
   --fs:clamp(14px,.35vw + 13px,17px);
   --safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px);
-  /* ---- COMPANY IMAGE (logo / building / brand mark) ----
-     Paste your own image here: url("logo.png"), an https link, or a data: URI.
-     It shows on the sign-in card. If empty, a clean fallback is shown. */
   --brand-image:none;
 }
 @media(prefers-color-scheme:dark){:root{--bg:#0e0f12;--bg2:#171a1f;--card:#181b20;--ink:#f3f1ed;--mute:#a4a8b0;--line:#2a2e35;--soft:rgba(255,255,255,.06);--acc-soft:#2e1d0e;--acc-ink:#fdba74;--ok:#4ade80;--ok-soft:#10261a;--bad-soft:#2c1517;--info-soft:#14213b;--warn-soft:#2e1d0e;--sh:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.3)}}
@@ -124,14 +121,12 @@ main{padding:clamp(18px,3vw,34px) 0 70px;min-width:0}
 .ph h1{font-size:clamp(1.4rem,2.4vw,1.9rem);letter-spacing:-.02em;line-height:1.2}
 .ph p{color:var(--mute);font-size:.9em;max-width:62ch;margin-top:2px}
 
-/* welcome card */
 .hello{position:relative;overflow:hidden;border-radius:var(--r-lg);padding:clamp(20px,3.4vw,32px);margin-bottom:18px;color:#fff;background:linear-gradient(120deg,#14161a,#2a2d34);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .hello::after{content:"";position:absolute;right:-70px;top:-90px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(249,115,22,.5),transparent 68%);pointer-events:none}
 .hello>*{position:relative;z-index:1}
 .hello h1{font-size:clamp(1.3rem,2.6vw,1.8rem);letter-spacing:-.02em}
 .hello p{color:#d2d6dd;margin-top:4px;font-size:.94em}
 
-/* stats */
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin-bottom:20px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--sh);display:flex;gap:14px;align-items:center}
 .stat .si{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:1.4rem;flex:none}
@@ -151,12 +146,12 @@ tbody tr{transition:background .12s}tbody tr:hover{background:var(--soft)}
 .th{display:flex;align-items:center;gap:12px;min-width:0}.th span{width:48px;height:48px;border-radius:12px;background:var(--bg2);display:grid;place-items:center;font-size:1.5rem;overflow:hidden;flex:none}.th img{width:100%;height:100%;object-fit:cover}
 .pill{display:inline-block;font-size:.76em;font-weight:700;padding:4px 11px;border-radius:999px;background:var(--bg2);color:var(--mute);white-space:nowrap}
 .pill.paid,.pill.ok{background:var(--ok-soft);color:var(--ok)}.pill.pending,.pill.wait{background:var(--warn-soft);color:var(--acc-ink)}.pill.failed,.pill.out{background:var(--bad-soft);color:var(--bad)}
+.pill.dlv{background:var(--info-soft);color:var(--info)}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:16px;padding:2px}.chips::-webkit-scrollbar{display:none}
 .chip{background:var(--card);border:1px solid var(--line);padding:0 18px;min-height:42px;border-radius:999px;font-weight:600;font-size:.88em;white-space:nowrap;flex:none;transition:all .15s}
 .chip:hover{border-color:var(--acc)}.chip.on{background:var(--dark);color:#fff;border-color:var(--dark)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
 
-/* loading placeholder */
 .skl{padding:18px 22px;display:grid;gap:12px}.skl i{display:block;height:44px;border-radius:12px;background:linear-gradient(90deg,var(--bg) 25%,var(--bg2) 50%,var(--bg) 75%);background-size:200% 100%;animation:sh 1.3s infinite}@keyframes sh{to{background-position:-200% 0}}
 
 /* =====================================================================
@@ -182,10 +177,13 @@ tbody tr{transition:background .12s}tbody tr:hover{background:var(--soft)}
 .og .x{border-radius:10px;width:auto;padding:0 14px;height:46px;color:var(--bad);font-weight:700}
 .meta{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px;background:var(--bg);border-radius:14px;padding:16px}.meta>div{min-width:0;overflow-wrap:anywhere}.meta small{color:var(--mute);display:block;font-size:.76em;font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}.meta b{font-weight:600}
 .tot{display:flex;justify-content:space-between;font-weight:800;font-size:1.15em;padding-top:14px}
+.dlvbox{margin-top:12px;background:var(--info-soft);border-radius:12px;padding:12px 14px;font-size:.9em}
+.dlvbox .row{display:flex;justify-content:space-between;padding:3px 0}
+.dlvbox .row:last-child{border-top:1px dashed rgba(37,99,235,.3);margin-top:6px;padding-top:8px;font-weight:800}
 .note{margin-top:14px;border-radius:12px;padding:12px 14px;font-weight:600;font-size:.9em}
 .note.g{background:var(--ok-soft);color:var(--ok)}.note.r{background:var(--bad-soft);color:var(--bad)}
+.note.i{background:var(--info-soft);color:var(--info)}
 
-/* confirm dialog (replaces browser pop-ups) */
 .cd{max-width:420px;padding:28px 24px 22px;text-align:center}
 .cdi{width:64px;height:64px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;font-size:1.7rem;font-weight:900;background:var(--acc-soft);color:var(--acc-d)}
 .cd.bad .cdi{background:var(--bad-soft);color:var(--bad)}.cd.ok .cdi{background:var(--ok-soft);color:var(--ok)}
@@ -214,7 +212,6 @@ tbody tr{transition:background .12s}tbody tr:hover{background:var(--soft)}
    ===================================================================== */
 @media(max-width:1024px){.shell{grid-template-columns:220px minmax(0,1fr)}}
 
-/* phones & tablets: bottom tab bar */
 @media(max-width:860px){
   .shell{grid-template-columns:1fr}
   .side{position:fixed;top:auto;bottom:0;left:0;right:0;height:auto;z-index:30;padding:6px 8px calc(6px + var(--safe-b));background:color-mix(in srgb,var(--card) 94%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--line);box-shadow:0 -8px 30px rgba(0,0,0,.1)}
@@ -237,7 +234,6 @@ tbody tr{transition:background .12s}tbody tr:hover{background:var(--soft)}
 }
 @media(max-width:700px){.nl.sf{display:none}.bs span#bst{display:none}.bs{padding:9px}}
 
-/* phones: tables become cards, dialogs become bottom sheets */
 @media(max-width:640px){
   .grid2,.meta{grid-template-columns:1fr}
   .hello{padding:20px}.hello .btn{width:100%}
@@ -336,11 +332,24 @@ tbody tr{transition:background .12s}tbody tr:hover{background:var(--soft)}
 </section>
 
 <section class="sec" id="s-settings">
-  <div class="ph"><div><h1>Settings</h1><p>Your connection and session.</p></div></div>
+  <div class="ph"><div><h1>Settings</h1><p>Your connection, delivery rates and session.</p></div></div>
+
   <div class="panel"><div class="pt"><h2>Connection</h2><p>Only change this if your developer asked you to.</p></div><div class="pb">
     <div class="f"><label for="api">Server address</label><input id="api" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="https://your-server.onrender.com"><small>The store and this page must use the same address. It is saved in this browser.</small></div>
     <button class="btn acc" data-a="saveApi">Save and test</button>
   </div></div>
+
+  <div class="panel"><div class="pt"><h2>Delivery</h2><p>Set how much you charge per kilometre. The store shows this to customers automatically at checkout.</p></div><div class="pb">
+    <div class="grid2">
+      <div class="f"><label for="dRate">Rate per km (KSh) *</label><input id="dRate" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 80"><small>Charged for each kilometre to the customer's site.</small></div>
+      <div class="f"><label for="dMin">Minimum fee (KSh)</label><input id="dMin" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 300"><small>Floor for very short trips. Leave 0 for none.</small></div>
+      <div class="f"><label for="dFree">Free delivery above (KSh)</label><input id="dFree" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 50000"><small>If the order subtotal reaches this amount, delivery is free. Leave 0 to disable.</small></div>
+      <div class="f"><label for="dOn">Delivery option</label><select id="dOn"><option value="true">Enabled</option><option value="false">Disabled</option></select><small>Disabled hides the delivery option at checkout.</small></div>
+    </div>
+    <div id="dStatus" class="note i" style="display:none;margin-bottom:14px"></div>
+    <button class="btn acc" data-a="saveDelivery">Save delivery settings</button>
+  </div></div>
+
   <div class="panel"><div class="pt"><h2>Session</h2></div><div class="pb"><p class="mute" style="margin-bottom:14px">Signed in as <b id="who" style="color:var(--ink)"></b>. Orders refresh automatically every 30 seconds.</p><button class="btn bad" data-a="out">Sign out</button></div></div>
 </section>
 
@@ -383,7 +392,7 @@ tbody tr{transition:background .12s}tbody tr:hover{background:var(--soft)}
   <div class="mbd" id="omB"></div><div class="mf" id="omF"></div>
 </div></div>
 
-<!-- Friendly confirm dialog (replaces browser pop-ups) -->
+<!-- Friendly confirm dialog -->
 <div class="ov" id="cm" role="alertdialog" aria-modal="true" aria-labelledby="cdT" aria-describedby="cdM"><div class="md cd" id="cdBox">
   <div class="cdi" id="cdI">!</div>
   <h2 id="cdT"></h2><p id="cdM"></p>
@@ -395,10 +404,10 @@ tbody tr{transition:background .12s}tbody tr:hover{background:var(--soft)}
 <script>
 const DEFAULT_API="https://maricopa-server.onrender.com";
 const store={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
-/* Accepts "my-server.onrender.com", "https://my-server.onrender.com/", or a URL with a path; returns the clean origin */
 const normApi=v=>{v=String(v||"").trim();if(!v)return"";if(!/^https?:\/\//i.test(v))v="https://"+v;try{return new URL(v).origin}catch{return""}};
 const CFG={API:normApi(store.get("mca_api")||DEFAULT_API),TIMEOUT:70000};
 let auth="",me="",products=[],orders=[],ofilter="all",editing=null,img="",groups=[],specs=[],timer=null,lastAw=0;
+let deliveryCfg={enabled:true,ratePerKm:0,minFee:0,freeAbove:0};
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -407,7 +416,6 @@ const when=i=>{try{return new Date(i).toLocaleString("en-KE",{day:"2-digit",mont
 const PAYL={paid:"Paid",pending:"Unpaid",failed:"Failed",cancelled:"Cancelled"};
 const payLabel=s=>PAYL[s]||String(s||"");
 
-/* Friendly wording for admins. Technical reasons are written to the browser console only. */
 const MSG_OFFLINE="We can't reach your store right now. Please check your internet connection and try again.";
 const MSG_PROBLEM="Your store server is having a problem. Please try again in a moment, or contact your developer if it keeps happening.";
 
@@ -427,7 +435,7 @@ function toast(type,title,msg,ms=type==="error"?7000:4000){
 }
 function status(ok,t){const e=$("#bs");e.className="bs "+(ok?"ok":"bad");$("#bst").textContent=t||(ok?"Online":"Offline")}
 
-/* ---------- friendly in-page confirm (no browser pop-ups) ---------- */
+/* ---------- friendly in-page confirm ---------- */
 let askRes=null;
 function ask({title,msg,ok="Yes",no="Cancel",tone="acc",icon="!"}){
   return new Promise(res=>{
@@ -477,6 +485,7 @@ async function api(p,o={},n=0){
     if(!r.ok&&!d&&r.status>=500){console.warn("[admin] Server error",r.status);throw Object.assign(new Error(MSG_PROBLEM),{http:1})}
     status(true);
     if(r.status===401)throw Object.assign(new Error("Wrong username or password."),{auth:1});
+    if(r.status===404)throw Object.assign(new Error(d?.error||"This feature isn't available on your server yet."),{http:1,notFound:1});
     if(!r.ok)throw Object.assign(new Error(d?.error||d?.message||"Something went wrong. Please try again."),{http:1});
     return d;
   }catch(e){
@@ -525,7 +534,7 @@ async function login(){
   $("#who").textContent=u;$("#meN").textContent=u;$("#av").textContent=(u[0]||"A").toUpperCase();
   $("#login").hidden=true;$("#app").hidden=false;
   toast("success","Welcome back, "+u,"You're signed in.");
-  await loadAll();
+  await Promise.all([loadAll(),loadDeliveryCfg()]);
   if(!products.length)toast("info","Let's get started","Open Products and choose “+ Add product” to add your first item.",9000);
   clearInterval(timer);timer=setInterval(()=>{if(!document.hidden&&auth)loadAll(true)},30000);
 }
@@ -533,6 +542,52 @@ function logout(msg){
   auth="";me="";clearInterval(timer);products=[];orders=[];document.title="Admin · Maricopa Concrete & Allied";
   $("#app").hidden=true;$("#login").hidden=false;$$(".ov").forEach(o=>o.classList.remove("open"));closeAsk(false);
   const e=$("#le");e.style.color="";e.textContent=msg||"";$("#lp").focus();
+}
+
+/* ---------- delivery config ---------- */
+function fillDeliveryForm(){
+  $("#dRate").value=deliveryCfg.ratePerKm||"";
+  $("#dMin").value=deliveryCfg.minFee||"";
+  $("#dFree").value=deliveryCfg.freeAbove||"";
+  $("#dOn").value=String(deliveryCfg.enabled!==false);
+}
+async function loadDeliveryCfg(){
+  const st=$("#dStatus");
+  try{
+    const d=await api("/api/admin/config");
+    if(d&&d.delivery){deliveryCfg={...deliveryCfg,...d.delivery}}
+    st.style.display="none";
+    fillDeliveryForm();
+  }catch(e){
+    st.style.display="block";
+    st.className="note "+(e.notFound?"r":"i");
+    st.textContent=e.notFound
+      ? "Delivery settings need a small update on your server. Ask your developer to add the /api/admin/config endpoint."
+      : "Couldn't load delivery settings: "+e.message;
+    fillDeliveryForm();
+  }
+}
+async function saveDelivery(){
+  const rate=Number($("#dRate").value)||0;
+  const min=Number($("#dMin").value)||0;
+  const free=Number($("#dFree").value)||0;
+  const enabled=$("#dOn").value==="true";
+  if(rate<=0){$("#dRate").focus();return toast("warning","Rate needed","Enter a positive rate per kilometre, for example 80.")}
+  const st=$("#dStatus");
+  try{
+    const body=JSON.stringify({ratePerKm:rate,minFee:min,freeAbove:free,enabled});
+    const r=await api("/api/admin/config",{method:"PUT",body});
+    if(r&&r.delivery)deliveryCfg={...deliveryCfg,...r.delivery};
+    else deliveryCfg={enabled,ratePerKm:rate,minFee:min,freeAbove:free};
+    st.style.display="block";st.className="note g";st.textContent="Delivery settings saved. Customers will see the new rate at checkout.";
+    toast("success","Delivery settings saved","Rate: "+KSH(rate)+"/km");
+  }catch(e){
+    st.style.display="block";st.className="note r";
+    st.textContent=e.notFound
+      ? "Your server doesn't have the delivery settings endpoint yet. Ask your developer to add /api/admin/config."
+      : "Couldn't save: "+e.message;
+    toast("error","Couldn't save delivery settings",e.message);
+  }
 }
 
 /* ---------- data ---------- */
@@ -554,13 +609,23 @@ const FIL={all:()=>true,paid:awaiting,pending:o=>o.paymentStatus==="pending"||o.
 const table=(h,r)=>`<div class="tw"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${r.join("")}</tbody></table></div>`;
 const cust=o=>`${esc(o.customer.name)}<br><small class="mute">+${esc(o.customer.phone)}</small>`;
 const canDelete=o=>!o.adminConfirmed;
-/* display only: copies column headings onto cells so tables can become cards on phones */
 function labelize(root){
   root.querySelectorAll("table").forEach(t=>{
     const h=[...t.querySelectorAll("th")].map(x=>x.textContent.trim());
     t.querySelectorAll("tbody tr").forEach(r=>[...r.children].forEach((c,i)=>{if(h[i])c.dataset.l=h[i]}));
   });
 }
+/* Show total + km chip for orders with delivery */
+const totalCell=o=>{
+  const d=o.delivery||{};
+  const km=Number(d.km)||0;
+  const requested=d.requested===true;
+  const fee=Number(o.deliveryFee??d.fee??0)||0;
+  const chip=requested
+    ? `<br><span class="pill dlv" title="${KSH(fee)} delivery fee">🛵 ${km?km+" km":"delivery"}</span>`
+    : "";
+  return `<b>${KSH(o.total)}</b>${chip}`;
+};
 
 function render(){
   const aw=orders.filter(awaiting);
@@ -568,19 +633,18 @@ function render(){
   $("#st3").textContent=products.length;$("#st4").textContent=products.filter(p=>!p.inStock).length;
   const c=$("#cnt");c.hidden=!aw.length;c.textContent=aw.length;
   document.title=(aw.length?`(${aw.length}) `:"")+"Admin · Maricopa Concrete & Allied";
-  /* friendly greeting */
   const h=new Date().getHours(),g=h<12?"Good morning":h<17?"Good afternoon":"Good evening";
   const nm=me?me.charAt(0).toUpperCase()+me.slice(1):"";
   $("#hello").textContent=`${g}${nm?", "+nm:""} 👋`;
   $("#hsub").textContent=aw.length?`You have ${aw.length} paid ${aw.length===1?"order":"orders"} waiting for your approval.`:"You're all caught up. New payments will appear here automatically.";
   $("#hbtn").hidden=!aw.length;
-  $("#dash").innerHTML=aw.length?table(["Reference","Customer","Total",""],aw.slice(0,8).map(o=>`<tr><td><b>${esc(o.reference)}</b><br><small class="mute">${when(o.createdAt)}</small></td><td>${cust(o)}</td><td><b>${KSH(o.total)}</b></td><td class="act"><button class="btn ghost sm" data-a="view" data-id="${esc(o.id)}">View</button><button class="btn ok sm" data-a="confirm" data-id="${esc(o.id)}">Confirm and release</button></td></tr>`)):'<div class="empty"><em>🎉</em>No payments are waiting for approval.</div>';
+  $("#dash").innerHTML=aw.length?table(["Reference","Customer","Total",""],aw.slice(0,8).map(o=>`<tr><td><b>${esc(o.reference)}</b><br><small class="mute">${when(o.createdAt)}</small></td><td>${cust(o)}</td><td>${totalCell(o)}</td><td class="act"><button class="btn ghost sm" data-a="view" data-id="${esc(o.id)}">View</button><button class="btn ok sm" data-a="confirm" data-id="${esc(o.id)}">Confirm and release</button></td></tr>`)):'<div class="empty"><em>🎉</em>No payments are waiting for approval.</div>';
   const l=orders.filter(FIL[ofilter]);
   $("#ord").innerHTML=l.length?table(["Reference","Customer","Items","Total","Payment","Approval",""],l.map(o=>{
     const n=(o.items||[]).reduce((s,i)=>s+(i.quantity||0),0);
     const ap=o.adminConfirmed?'<span class="pill ok">Released</span>':awaiting(o)?'<span class="pill wait">Awaiting approval</span>':"–";
     const del=canDelete(o)?`<button class="btn bad sm" data-a="delo" data-id="${esc(o.id)}" aria-label="Delete order ${esc(o.reference)}">Delete</button>`:"";
-    return `<tr><td><b>${esc(o.reference)}</b><br><small class="mute">${when(o.createdAt)}</small></td><td>${cust(o)}</td><td>${n}</td><td><b>${KSH(o.total)}</b></td><td><span class="pill ${esc(o.paymentStatus)}">${esc(payLabel(o.paymentStatus))}</span></td><td>${ap}</td><td class="act"><button class="btn ghost sm" data-a="view" data-id="${esc(o.id)}">View</button>${del}</td></tr>`}))
+    return `<tr><td><b>${esc(o.reference)}</b><br><small class="mute">${when(o.createdAt)}</small></td><td>${cust(o)}</td><td>${n}</td><td>${totalCell(o)}</td><td><span class="pill ${esc(o.paymentStatus)}">${esc(payLabel(o.paymentStatus))}</span></td><td>${ap}</td><td class="act"><button class="btn ghost sm" data-a="view" data-id="${esc(o.id)}">View</button>${del}</td></tr>`}))
     :`<div class="empty"><em>📦</em>${orders.length?"No orders match this filter.":"No orders yet. They will appear here when customers check out."}</div>`;
   $("#prod").innerHTML=products.length?table(["Product","Category","Price","Stock",""],products.map(p=>`<tr><td><div class="th"><span>${p.image?`<img src="${esc(p.image)}" alt="" loading="lazy" onerror="this.remove()">`:esc(p.emoji||"📦")}</span><div><b>${esc(p.name)}</b><br><small class="mute">${esc(p.unit)}</small></div></div></td><td>${esc(p.category)}</td><td><b>${KSH(p.price)}</b></td><td><span class="pill ${p.inStock?"ok":"out"}">${p.inStock?"In stock":"Out of stock"}</span></td><td class="act"><button class="btn ghost sm" data-a="edit" data-id="${esc(p.id)}">Edit</button><button class="btn bad sm" data-a="del" data-id="${esc(p.id)}">Delete</button></td></tr>`))
     :'<div class="empty"><em>🏷️</em>No products yet. Choose “+ Add product” to add your first one.</div>';
@@ -589,6 +653,25 @@ function render(){
 }
 
 /* ---------- orders ---------- */
+function deliveryBlock(o){
+  const d=o.delivery||{};
+  if(d.requested!==true)return "";
+  const km=Number(d.km)||0;
+  const fee=Number(o.deliveryFee??d.fee??0)||0;
+  const rate=Number(d.rate??deliveryCfg.ratePerKm)||0;
+  const min=Number(d.minFee??deliveryCfg.minFee)||0;
+  const freeAbove=Number(d.freeAbove??deliveryCfg.freeAbove)||0;
+  const subtotal=Math.max(0,Number(o.total)-fee);
+  const isFree=freeAbove>0&&subtotal>=freeAbove;
+  return `<div class="dlvbox">
+    <div class="row"><span>🛵 Delivery requested</span><b>Yes</b></div>
+    <div class="row"><span>Distance</span><b>${km?km+" km":"—"}</b></div>
+    <div class="row"><span>Rate per km</span><b>${KSH(rate)}</b></div>
+    ${min?`<div class="row"><span>Minimum fee</span><b>${KSH(min)}</b></div>`:""}
+    ${isFree?`<div class="row"><span>Free delivery (order ≥ ${KSH(freeAbove)})</span><b>Applied</b></div>`:""}
+    <div class="row"><span>Delivery fee</span><b>${KSH(fee)}</b></div>
+  </div>`;
+}
 function openOrder(id){
   const o=orders.find(x=>x.id===id);if(!o)return;
   const payRef=o.intasendReceipt||o.providerRef||o.mpesaReceipt||"Not yet received";
@@ -598,7 +681,8 @@ function openOrder(id){
   <div><small>Payment</small><span class="pill ${esc(o.paymentStatus)}">${esc(payLabel(o.paymentStatus))}</span></div><div><small>Payment reference</small><b>${esc(payRef)}</b></div></div>
   ${o.needsReview?`<div class="note r" style="margin:0 0 14px">⚠️ Needs a second look: ${esc(o.reviewNote||"please check this payment in your payment dashboard")}</div>`:""}
   ${table(["Item","Qty","Unit price","Line total"],(o.items||[]).map(i=>`<tr><td>${esc(i.name)}${i.options&&Object.keys(i.options).length?`<br><small class="mute">${esc(Object.values(i.options).join(", "))}</small>`:""}${i.note?`<br><small class="mute">📝 ${esc(i.note)}</small>`:""}</td><td>${i.quantity}</td><td>${KSH(i.unitPrice)}</td><td><b>${KSH(i.lineTotal)}</b></td></tr>`))}
-  <div class="tot"><span>Total</span><span>${KSH(o.total)}</span></div>
+  ${deliveryBlock(o)}
+  <div class="tot"><span>Total paid</span><span>${KSH(o.total)}</span></div>
   ${o.adminConfirmed?'<div class="note g">✓ Released. The customer has been told their order is confirmed.</div>':""}`;
   labelize($("#omB"));
   const del=canDelete(o)?`<button class="btn bad" data-a="delo" data-id="${esc(o.id)}">Delete order</button>`:"";
@@ -709,6 +793,7 @@ const ACT={
     setApi(v);
     try{await api("/api/admin/orders?status=all");toast("success","Connected","Your store is responding.");loadAll(true)}catch(e){toast("error","Couldn't connect",e.message)}
   },
+  saveDelivery:saveDelivery,
   async out(){
     const yes=await ask({title:"Sign out?",msg:"You'll need your username and password to sign in again.",ok:"Sign out",no:"Stay signed in",tone:"acc",icon:"👋"});
     if(yes)logout();
@@ -731,7 +816,6 @@ document.addEventListener("keydown",e=>{
     if($("#cm").classList.contains("open")){closeAsk(false);return}
     $$(".ov.open").forEach(o=>o.classList.remove("open"));
   }
-  /* keyboard / TV remote: Enter or Space activates the photo box */
   if((e.key==="Enter"||e.key===" ")&&e.target.id==="ip"){e.preventDefault();$("#pf").click()}
 });
 $("#pf").onchange=e=>pickImage(e.target.files[0]);
@@ -742,6 +826,7 @@ $("#lp").addEventListener("keydown",e=>{if(e.key==="Enter")login()});
 $("#lp").addEventListener("keyup",e=>{$("#caps").hidden=!(e.getModifierState&&e.getModifierState("CapsLock"))});
 
 $("#la").value=CFG.API;$("#api").value=CFG.API;$("#lu").value=store.get("mca_user")||"";
+fillDeliveryForm();
 if(location.protocol==="file:")console.warn("[admin] This page was opened as a local file. Some servers block that. Upload it to your website and open it from there.");
 ($("#lu").value?$("#lp"):$("#lu")).focus();
 ping();
