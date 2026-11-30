@@ -10,6 +10,7 @@
 <meta property="og:title" content="Maricopa Concrete &amp; Allied">
 <meta property="og:description" content="Quality concrete and building materials, delivered to your site.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f97316'/%3E%3Cpath d='M14 48V16h8l10 16 10-16h8v32h-8V31L32 46 22 31v17z' fill='%23ffffff'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("mca_theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <style>
 :root{
   color-scheme:light;
@@ -53,6 +54,24 @@ nav a:hover,nav a.on{background:var(--acc-soft);color:var(--price)}
 .btn.ghost:hover{background:rgba(255,255,255,.2)}
 .btn.sm{min-height:42px;padding:0 18px;font-size:.9rem}
 
+.tg{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);font-size:1.1rem;cursor:pointer;display:grid;place-items:center;transition:background .2s,transform .2s var(--ease);flex-shrink:0}
+.tg:hover{background:var(--acc-soft);transform:rotate(12deg)}
+header.sc{box-shadow:0 4px 18px rgba(20,22,26,.12)}
+.top{position:fixed;right:18px;bottom:calc(18px + var(--safe-b));z-index:45;width:46px;height:46px;border-radius:50%;border:0;background:var(--dark);color:#fff;font-size:1.2rem;cursor:pointer;box-shadow:var(--shadow);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s var(--ease)}
+.top.show{opacity:1;transform:none;pointer-events:auto}
+@keyframes up{from{opacity:0;transform:translateY(22px)}}
+.banner>*{animation:up .8s var(--ease) both}
+.banner>:nth-child(2){animation-delay:.08s}.banner>:nth-child(3){animation-delay:.16s}.banner>:nth-child(4){animation-delay:.24s}
+.use{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.use a{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:210px;padding:24px;border-radius:var(--r-lg);color:#fff;text-decoration:none;background:linear-gradient(135deg,#3a3d45,#1c1d21);transition:transform .3s var(--ease),box-shadow .3s}
+.use a::before{content:"";position:absolute;right:-50px;top:-50px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(249,115,22,.5),transparent 68%);transition:transform .5s var(--ease)}
+.use a:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.use a:hover::before{transform:scale(1.4)}
+.use em{position:absolute;top:18px;left:20px;font-style:normal;font-size:2rem}
+.use b{position:relative;font-size:1.12rem}
+.use span{position:relative;color:#cfd3da;font-size:.88rem;margin-top:2px}
+.use u{position:relative;margin-top:12px;font-size:.84rem;font-weight:700;color:#fdba74;text-decoration:none}
+.prod u{margin-top:auto;padding-top:10px;font-size:.85rem;font-weight:700;color:var(--price);text-decoration:none}
 /* hero */
 .hero{padding:18px 0 6px}
 .banner{position:relative;overflow:hidden;color:#fff;border-radius:var(--r-lg);padding:clamp(34px,7vw,84px) clamp(22px,5vw,64px);min-height:440px;display:flex;flex-direction:column;justify-content:center;background-color:var(--dark);background-image:var(--hero-image);background-size:cover;background-position:center}
@@ -141,7 +160,8 @@ footer b{color:#fff}
   nav{order:3;flex:1 1 100%;margin:0;overflow-x:auto;scrollbar-width:none}
   nav::-webkit-scrollbar{display:none}
   nav a{white-space:nowrap}
-  .nav .btn{margin-left:auto}
+  .tg{margin-left:auto}
+  .nav .btn{margin-left:0}
   .about,.visit{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr 1fr}
   .trust .wrap{grid-template-columns:1fr 1fr}
@@ -157,6 +177,7 @@ footer b{color:#fff}
   .fab{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + var(--safe-b));z-index:40;background:var(--acc-d);color:#fff;font-weight:800;min-height:54px;border-radius:16px;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 14px 34px rgba(194,65,12,.45)}
   footer{padding-bottom:100px}
   .nav .btn{display:none}
+  .top{bottom:calc(84px + var(--safe-b))}
   .logo{font-size:.98rem}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
@@ -170,6 +191,7 @@ footer b{color:#fff}
   <nav aria-label="Main">
     <a href="#about">About</a><a href="#products">Products</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="#visit">Find us</a>
   </nav>
+  <button class="tg" id="tg" type="button" aria-label="Switch light or dark mode">🌙</button>
   <a class="btn sm" href="dash.html">Shop with us</a>
 </div></header>
 
@@ -212,11 +234,21 @@ footer b{color:#fff}
 <section id="products"><div class="wrap">
   <div class="head rv"><h2>What we supply</h2><p class="lead">Browse the full range, choose options and quantities in the shop.</p></div>
   <div class="grid rv">
-    <a class="prod" href="dash.html"><em aria-hidden="true">🏗️</em><b>Ready-mix concrete</b><span>Graded mixes by the cubic metre.</span></a>
-    <a class="prod" href="dash.html"><em aria-hidden="true">🧱</em><b>Cement</b><span>Trusted brands for every application.</span></a>
-    <a class="prod" href="dash.html"><em aria-hidden="true">⛰️</em><b>Aggregates</b><span>Sand, ballast and hardcore.</span></a>
-    <a class="prod" href="dash.html"><em aria-hidden="true">🔲</em><b>Blocks</b><span>Strong blocks for walls and foundations.</span></a>
-    <a class="prod" href="dash.html"><em aria-hidden="true">🔩</em><b>Steel</b><span>Reinforcement bars and mesh.</span></a>
+    <a class="prod" href="dash.html"><em aria-hidden="true">🏗️</em><b>Ready-mix concrete</b><span>Graded mixes by the cubic metre.</span><u>Shop now →</u></a>
+    <a class="prod" href="dash.html"><em aria-hidden="true">🧱</em><b>Cement</b><span>Trusted brands for every application.</span><u>Shop now →</u></a>
+    <a class="prod" href="dash.html"><em aria-hidden="true">⛰️</em><b>Aggregates</b><span>Sand, ballast and hardcore.</span><u>Shop now →</u></a>
+    <a class="prod" href="dash.html"><em aria-hidden="true">🔲</em><b>Blocks</b><span>Strong blocks for walls and foundations.</span><u>Shop now →</u></a>
+    <a class="prod" href="dash.html"><em aria-hidden="true">🔩</em><b>Steel</b><span>Reinforcement bars and mesh.</span><u>Shop now →</u></a>
+  </div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  <div class="head rv"><h2>Materials for every project</h2><p class="lead">From the first pour to the final wall.</p></div>
+  <div class="use rv">
+    <a href="dash.html"><em aria-hidden="true">🏠</em><b>Foundations and slabs</b><span>Concrete, cement and steel to start strong.</span><u>Browse materials →</u></a>
+    <a href="dash.html"><em aria-hidden="true">🧱</em><b>Walls and structures</b><span>Blocks, cement and aggregates for solid walls.</span><u>Browse materials →</u></a>
+    <a href="dash.html"><em aria-hidden="true">🛣️</em><b>Driveways and paving</b><span>Aggregates and concrete for lasting surfaces.</span><u>Browse materials →</u></a>
+    <a href="dash.html"><em aria-hidden="true">🏢</em><b>Large builds</b><span>Bulk orders delivered to your site.</span><u>Browse materials →</u></a>
   </div>
 </div></section>
 
@@ -267,6 +299,7 @@ footer b{color:#fff}
   <div>© <span id="yr"></span> Maricopa Concrete &amp; Allied. All rights reserved.</div>
 </div></footer>
 
+<button class="top" id="top2" type="button" aria-label="Back to top">↑</button>
 <a class="fab" href="dash.html">🛒 Shop with us</a>
 
 <script>
@@ -294,6 +327,24 @@ setText("#cHrs", SITE.HOURS);
 setLink("#cTel", SITE.PHONE, "tel:" + SITE.PHONE.replace(/[^\d+]/g, ""));
 setLink("#cMail", SITE.EMAIL, "mailto:" + SITE.EMAIL);
 setText("#yr", new Date().getFullYear());
+
+/* theme toggle (remembers the choice) */
+const root = document.documentElement, tg = $("#tg");
+const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+const paint = () => { if (tg) tg.textContent = isDark() ? "☀️" : "🌙"; };
+paint();
+if (tg) tg.onclick = () => {
+  const t = isDark() ? "light" : "dark";
+  root.dataset.theme = t;
+  try { localStorage.setItem("mca_theme", t); } catch (e) {}
+  paint();
+};
+
+/* header shadow + back to top */
+const hd = $("header"), bt = $("#top2");
+const onScroll = () => { hd.classList.toggle("sc", scrollY > 8); bt.classList.toggle("show", scrollY > 700); };
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
+bt.onclick = () => scrollTo({ top: 0, behavior: "smooth" });
 
 /* highlight current section in the menu */
 const links = [...document.querySelectorAll("nav a")];
