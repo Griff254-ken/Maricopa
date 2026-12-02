@@ -135,7 +135,7 @@ svg.i.sm { width: 15px; height: 15px; }
 .check { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--text-muted); }
 .check input { width: 17px; height: 17px; accent-color: var(--accent); }
 .form-err { background: rgba(214,69,69,.12); color: var(--danger); border-radius: 10px; padding: 10px 12px; font-size: 13.5px; }
-.demo-hint { background: var(--accent-soft); color: var(--accent-700); border-radius: 10px; padding: 10px 12px; font-size: 13px; }
+.demo-hint { background: var(--accent-soft); color: var(--accent-700); border-radius: 10px; padding: 10px 12px; font-size: 13px; display: flex; align-items: center; gap: 10px; }
 [data-theme="dark"] .demo-hint { color: #ffcf8a; }
 
 /* ==========================================================================
@@ -160,7 +160,7 @@ svg.i.sm { width: 15px; height: 15px; }
 .conn.wait i { background: var(--accent); box-shadow: 0 0 0 3px rgba(242,140,27,.25); }
 .avail { border: 1.5px solid rgba(255,255,255,.18); background: transparent; color: #fff; border-radius: 999px; padding: 5px 12px 5px 10px; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 13px; }
 .avail i { width: 9px; height: 9px; border-radius: 50%; background: var(--ok); }
-.avail.away i { background: var(--concrete-400, #9a958c); }
+.avail.away i { background: #9a958c; }
 .me { display: flex; align-items: center; gap: 9px; padding-left: 8px; border-left: 1px solid rgba(255,255,255,.14); margin-left: 4px; }
 .me .avatar { width: 32px; height: 32px; font-size: 12px; background: var(--accent) !important; color: #1b1205; }
 .me .nm { font-size: 13px; font-weight: 600; max-width: 140px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -299,19 +299,17 @@ svg.i.sm { width: 15px; height: 15px; }
 .cust .sub { color: var(--text-muted); font-size: 13px; }
 .card { border: 1px solid var(--border); border-radius: 14px; background: var(--surface); overflow: hidden; }
 .card h4 { margin: 0; padding: 10px 14px; font-size: 11.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--text-muted); background: var(--surface-2); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
-.kv { display: grid; grid-template-columns: 92px 1fr; gap: 6px 10px; padding: 12px 14px; font-size: 13px; }
+.kv { display: grid; grid-template-columns: 92px 1fr; gap: 6px 10px; padding: 12px 14px; font-size: 13px; margin: 0; }
 .kv dt { color: var(--text-muted); }
 .kv dd { margin: 0; overflow-wrap: anywhere; min-width: 0; }
 .kv a { text-decoration: none; }
 .kv a:hover { text-decoration: underline; }
-.act { padding: 10px 14px; display: grid; gap: 8px; }
-.act .btn { width: 100%; justify-content: flex-start; }
-.tags { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 14px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 14px; align-items: center; }
 .tag { display: inline-flex; align-items: center; gap: 4px; background: var(--accent-soft); color: var(--accent-700); border-radius: 999px; padding: 3px 4px 3px 10px; font-size: 12px; font-weight: 700; }
 [data-theme="dark"] .tag { color: #ffcf8a; }
 .tag button { border: 0; background: transparent; color: inherit; display: grid; padding: 2px; border-radius: 50%; }
 .tag button:hover { background: rgba(0,0,0,.12); }
-.tag-input { border: 1.5px dashed var(--border); background: transparent; border-radius: 999px; padding: 3px 10px; font-size: 12px; width: 110px; }
+.tag-input { border: 1.5px dashed var(--border); background: transparent; border-radius: 999px; padding: 3px 10px; font-size: 12px; width: 120px; }
 .tag-input:focus { outline: none; border-color: var(--accent); }
 .info-close { display: none; }
 
@@ -377,7 +375,6 @@ dialog.lightbox img { max-width: 100%; max-height: 86vh; display: block; border-
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
     <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V4"/><path d="M4 4h12l-2 4 2 4H4"/></symbol>
-    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></symbol>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
     <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
     <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
@@ -385,7 +382,6 @@ dialog.lightbox img { max-width: 100%; max-height: 86vh; display: block; border-
     <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.1z"/></symbol>
     <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
     <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M17.9 17.9A10 10 0 0 1 12 19c-6 0-10-7-10-7a18 18 0 0 1 5.1-5.9M9.9 4.2A9 9 0 0 1 12 4c6 0 10 7 10 7a18 18 0 0 1-2.2 3.2"/><path d="m1 1 22 22"/></symbol>
-    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
     <symbol id="i-user-plus" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></symbol>
     <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M7 15h10"/></symbol>
     <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
@@ -410,7 +406,7 @@ dialog.lightbox img { max-width: 100%; max-height: 86vh; display: block; border-
     <form class="login-form" id="loginForm" novalidate>
       <h2>Sign in</h2>
       <p class="sub">Use your staff account to open the console.</p>
-      <div class="demo-hint" id="demoHint" hidden>Demo mode is on. Use <b>admin@maricopaconcrete.com</b> with password <b>admin123</b>.</div>
+      <div class="demo-hint" id="loginNote" role="status" hidden><span class="spinner"></span><span id="loginNoteText"></span></div>
       <div class="form-err" id="loginErr" role="alert" hidden></div>
       <div class="field"><label for="lEmail">Email</label><input id="lEmail" type="email" autocomplete="username" inputmode="email" required></div>
       <div class="field"><label for="lPass">Password</label>
@@ -556,73 +552,24 @@ dialog.lightbox img { max-width: 100%; max-height: 86vh; display: block; border-
 <script>
 /* ==========================================================================
    MARICOPA CONCRETE AND ALLIED COMPANY — Admin support console (admin.html)
+   Talks to server.js (Express + WebSocket + MongoDB Atlas).
 
-   Pairs with user.html. All requests use "Authorization: Bearer <token>"
-   except login. JSON unless noted.
-
-   POST   /api/admin/login            { email, password, remember } -> { token, admin:{ id, name, email } }
-   POST   /api/admin/logout           {}
-   GET    /api/admin/me               -> { admin }
-   POST   /api/admin/presence         { online:boolean }
-   GET    /api/admin/canned-replies   -> { replies:[{ id, title, text }] }       (text may use {{name}} and {{agent}})
-
-   GET    /api/admin/sessions?status=all|open|closed&q=&limit=&cursor=
-                                      -> { sessions:[Session], nextCursor, stats?:{ open, unread, onlineCustomers } }
-   GET    /api/admin/sessions/:id     -> { session:Session }
-   PATCH  /api/admin/sessions/:id     { priority?:'normal'|'high', tags?:[string] } -> { session }
-   POST   /api/admin/sessions/:id/assign   { adminId:string|null } -> { session }
-   POST   /api/admin/sessions/:id/close    {} -> { session }
-   POST   /api/admin/sessions/:id/reopen   {} -> { session }
-   GET    /api/admin/sessions/:id/messages?after=<lastId>
-                                      -> { messages:[Message], updates:[{id,status}], customer:{ online, typing }, closed }
-   POST   /api/admin/sessions/:id/messages { clientId, text, attachments:[Attachment], internal?:boolean } -> { message }
-   POST   /api/admin/sessions/:id/attachments  (multipart, field "file") -> { attachment:{ id,url,name,size,type } }
-   POST   /api/admin/sessions/:id/typing   { typing:boolean }
-   POST   /api/admin/sessions/:id/read     { upToId }
-
-   WebSocket /ws/admin?token=<token>   server -> client:
-     { type:'session',  session:Session }                       new or changed conversation
-     { type:'message',  sessionId, message:Message }
-     { type:'status',   sessionId, id|clientId, status }        sent | delivered | read
-     { type:'typing',   sessionId, typing }                     customer typing
-     { type:'presence', sessionId, online }                     customer online
-     { type:'closed',   sessionId }
-     { type:'stats',    stats }
-   client -> server: { type:'ping' }
-
-   Session: { id, user:{name,email,phone}, topic, status:'open'|'closed', createdAt, updatedAt,
-              lastMessage:{ text, sender, internal, hasAttachment, createdAt }|null, unread:number,
-              online, typing, assignedTo:{ id, name }|null, priority:'normal'|'high', tags:[string],
-              meta:{ page, referrer, userAgent, language, timezone } }
-   Message: { id, clientId?, sender:'user'|'admin'|'system', internal?:boolean, text, attachments:[Attachment],
-              createdAt, status }       ('user' = the customer; internal notes are never sent to customers)
+   REST (all except login send "Authorization: Bearer <token>"):
+     POST /api/admin/login   /logout   GET /me   POST /presence   GET /canned-replies
+     GET  /api/admin/sessions?status=&q=&limit=&cursor=     GET|PATCH /sessions/:id
+     POST /sessions/:id/assign | close | reopen | typing | read
+     GET|POST /sessions/:id/messages        POST /sessions/:id/attachments (multipart "file")
+   WebSocket /ws/admin?token=  ->  session | message | status | typing | presence | closed | stats
    ========================================================================== */
 (() => {
 'use strict';
 
 /* ---------------------------- Configuration ---------------------------- */
-/* USE_MOCK resolution order:
-     1. ?mock=1 / ?mock=0 in the URL   (one-off override)
-     2. localStorage.mcac_use_mock     ('1' or '0')
-     3. default: false                 (talks to the real server)
-   This means: deploy as-is → real server; demo by adding ?mock=1. */
-const USE_MOCK = (() => {
-  try {
-    const p = new URLSearchParams(location.search);
-    if (p.has('mock')) return p.get('mock') !== '0';
-    const v = localStorage.getItem('mcac_use_mock');
-    if (v === '1') return true;
-    if (v === '0') return false;
-  } catch {}
-  return false;
-})();
-
 const CONFIG = {
-  API_BASE: 'https://c-back-1-w06u.onrender.com/',
-  WS_URL: '',
+  API_BASE: 'https://c-back-1-w06u.onrender.com',   // NO trailing slash
+  WS_URL: '',                                        // leave empty: derived from API_BASE
   USE_WEBSOCKET: true,
-  USE_MOCK,
-  REQUEST_TIMEOUT_MS: 15000,
+  REQUEST_TIMEOUT_MS: 45000,                         // covers Render free-tier cold starts
   UPLOAD_TIMEOUT_MS: 60000,
   POLL_LIST_MS: 5000,
   POLL_THREAD_MS: 3000,
@@ -630,6 +577,7 @@ const CONFIG = {
   WS_HEARTBEAT_MS: 25000,
   MAX_RECONNECT_DELAY_MS: 30000,
   TYPING_IDLE_MS: 2500,
+  TYPING_REFRESH_MS: 1200,
   PAGE_SIZE: 50,
   MAX_MESSAGE_LENGTH: 4000,
   MAX_FILE_MB: 10,
@@ -648,10 +596,11 @@ const CONFIG = {
     { id: 'd7', title: 'Closing', text: 'Thanks for chatting with us, {{name}}. If you need anything else, just start a new chat any time.' }
   ]
 };
+const API_BASE = (CONFIG.API_BASE || '').replace(/\/+$/, '');
 
 const EP = {
   login: '/api/admin/login', logout: '/api/admin/logout', me: '/api/admin/me', presence: '/api/admin/presence',
-  canned: '/api/admin/canned-replies', sessions: '/api/admin/sessions',
+  canned: '/api/admin/canned-replies', sessions: '/api/admin/sessions', health: '/api/health',
   session:     id => `/api/admin/sessions/${encodeURIComponent(id)}`,
   messages:    id => `/api/admin/sessions/${encodeURIComponent(id)}/messages`,
   attachments: id => `/api/admin/sessions/${encodeURIComponent(id)}/attachments`,
@@ -685,9 +634,9 @@ function listTime(iso) {
   if (diff < 7) return d.toLocaleDateString([], { weekday: 'short' });
   return d.toLocaleDateString([], { month: 'short', day: 'numeric' });
 }
-function safeUrl(u, allowData) {
+function safeUrl(u) {
   try {
-    if (allowData && /^data:image\/(png|jpe?g|gif|webp);base64,/i.test(u)) return u;
+    if (!u) return '';
     if (/^blob:/i.test(u)) return u;
     const p = new URL(u, location.href);
     return (p.protocol === 'http:' || p.protocol === 'https:') ? p.href : '';
@@ -735,8 +684,7 @@ class ApiError extends Error { constructor(m, status, data) { super(m); this.sta
 const Api = {
   token: null, onUnauthorized: null,
   async request(method, path, { body, form, query, timeout = CONFIG.REQUEST_TIMEOUT_MS, retries = 0, noAuthRedirect } = {}) {
-    if (CONFIG.USE_MOCK) return Mock.handle(method, path, { body, form, query });
-    const url = new URL((CONFIG.API_BASE || '') + path, location.href);
+    const url = new URL(API_BASE + path, location.href);
     if (query) Object.entries(query).forEach(([k, v]) => v != null && v !== '' && url.searchParams.set(k, v));
     const headers = { 'Accept': 'application/json' };
     if (this.token) headers['Authorization'] = 'Bearer ' + this.token;
@@ -763,9 +711,10 @@ const Api = {
       }
     }
   },
+  health: () => Api.request('GET', EP.health, { timeout: 8000, noAuthRedirect: true }),
   login: b => Api.request('POST', EP.login, { body: b, noAuthRedirect: true }),
   logout: () => Api.request('POST', EP.logout, { body: {}, noAuthRedirect: true }).catch(() => {}),
-  me: () => Api.request('GET', EP.me),
+  me: () => Api.request('GET', EP.me, { noAuthRedirect: true }),
   presence: online => Api.request('POST', EP.presence, { body: { online } }).catch(() => {}),
   canned: () => Api.request('GET', EP.canned),
   sessions: q => Api.request('GET', EP.sessions, { query: q, retries: 2 }),
@@ -781,125 +730,15 @@ const Api = {
   read: (id, upToId) => Api.request('POST', EP.read(id), { body: { upToId } })
 };
 
-/* --------------------------- Mock backend (demo) --------------------------- */
-/* Self-contained demo data + simulated customers. Only used when USE_MOCK is true. */
-const Mock = {
-  KEY: 'mcac_admin_mock_v3', emit: () => {}, simTimers: [], simFired: new Set(), admin: { id: 'adm_1', name: 'Alex Morgan', email: 'admin@maricopaconcrete.com' },
-  db() { try { const d = JSON.parse(localStorage.getItem(this.KEY)); if (d && d.v === 3) return d; } catch {} const d = this.seed(); this.save(d); return d; },
-  save(d) { try { localStorage.setItem(this.KEY, JSON.stringify(d)); } catch {} },
-  seed() {
-    const ago = m => new Date(Date.now() - m * 60000).toISOString();
-    const db = { v: 3, sessions: {}, presence: true };
-    const mk = (id, user, topic, status, created, o, msgs) => {
-      const s = Object.assign({ id, user, topic, status, createdAt: ago(created), assignedTo: null, priority: 'normal', tags: [], online: false, typing: false, adminReadUpTo: 0, seq: 0, messages: [],
-        meta: { page: 'https://example.com/contact', referrer: '', userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126.0 Safari/537.36', language: 'en-US', timezone: 'America/Phoenix' } }, o);
-      // FIX: default adminReadUpTo to 0 so unread math is deterministic.
-      if (s.adminReadUpTo == null) s.adminReadUpTo = 0;
-      msgs.forEach(([sender, text, m, extra]) => s.messages.push(Object.assign({ id: ++s.seq, sender, text, attachments: [], createdAt: ago(m), status: sender === 'admin' ? 'read' : 'sent' }, extra)));
-      if (o.readAll) s.adminReadUpTo = s.seq;
-      else if (typeof o.readUpTo === 'number') s.adminReadUpTo = o.readUpTo;
-      delete s.readAll; delete s.readUpTo;
-      db.sessions[id] = s;
-    };
-    mk('sess_a1f3', { name: 'Daniel Ortiz', email: 'daniel.ortiz@example.com', phone: '(480) 555-0142' }, 'Request a quote / estimate', 'open', 26, { online: true, tags: ['driveway'] },
-      [['user', 'Hi, we need a quote for a 40 ft driveway pour next month.', 25], ['admin', 'Hi Daniel, thanks for reaching out. How wide is the driveway, and is there existing concrete to remove?', 23], ['user', 'About 18 ft wide. There is old concrete we would need removed first.', 4], ['user', 'Also, do you handle the demolition or just the pour?', 3]]);
-    mk('sess_b7c2', { name: 'Sarah Whitfield', email: 'sarah.w@example.com', phone: '' }, 'Schedule or change a delivery', 'open', 70, { online: true, assignedTo: { id: 'adm_1', name: 'Alex Morgan' }, priority: 'high', tags: ['urgent'], readAll: true },
-      [['user', 'I need to move tomorrow\'s delivery to the afternoon if possible.', 64], ['admin', 'Let me check the schedule for you, one moment.', 60], ['admin', 'Internal: driver 3 is free after 1 PM.', 59, { internal: true }], ['admin', 'We can do 1:30 PM. Does that work?', 58]]);
-    mk('sess_c9d4', { name: 'Marcus Reed', email: 'm.reed@example.com', phone: '(602) 555-0177' }, 'Existing order or invoice', 'open', 200, { online: false, readUpTo: 0 },
-      [['user', 'Can you resend invoice #48213? I never received it.', 190]]);
-    mk('sess_d2e8', { name: 'Priya Nair', email: 'priya.nair@example.com', phone: '' }, 'Concrete mix or product question', 'open', 95, { online: true, readAll: true },
-      [['user', 'What mix would you suggest for a backyard patio that sees a lot of sun?', 90], ['admin', 'For a patio I\'d usually suggest a 4000 PSI mix with air entrainment where freeze-thaw is a concern. Is it covered or fully exposed?', 85], ['user', 'Fully exposed. Thanks, that is helpful!', 80]]);
-    mk('sess_e5f1', { name: 'Tom Becker', email: 'tbecker@example.com', phone: '(623) 555-0108' }, 'Something else', 'closed', 2900, { readAll: true, assignedTo: { id: 'adm_1', name: 'Alex Morgan' } },
-      [['user', 'Do you have a catalogue I can download?', 2890], ['admin', 'I\'ve emailed it to you, let me know if you need anything else.', 2880], ['user', 'Got it, thank you.', 2875]]);
-    return db;
-  },
-  view(s) {
-    const vis = s.messages;
-    const last = vis[vis.length - 1];
-    return { id: s.id, user: s.user, topic: s.topic, status: s.status, createdAt: s.createdAt, updatedAt: last ? last.createdAt : s.createdAt,
-      lastMessage: last ? { text: last.text, sender: last.sender, internal: !!last.internal, hasAttachment: !!(last.attachments && last.attachments.length), createdAt: last.createdAt } : null,
-      unread: s.messages.filter(m => m.sender === 'user' && m.id > (s.adminReadUpTo || 0)).length, online: s.online, typing: s.typing,
-      assignedTo: s.assignedTo, priority: s.priority, tags: s.tags, meta: s.meta };
-  },
-  add(s, m) { m.id = ++s.seq; m.createdAt = nowISO(); m.attachments = m.attachments || []; s.messages.push(m); return m; },
-  attach(fn) { this.emit = fn; },
-  async handle(method, path, { body, form, query }) {
-    await sleep(140 + Math.random() * 260);
-    const db = this.db();
-    if (path === EP.login) {
-      if (body.password !== 'admin123') throw new ApiError('Invalid email or password.', 401);
-      return { token: 'mock_admin_' + uid(), admin: Object.assign({}, this.admin, { email: body.email || this.admin.email }) };
-    }
-    if (path === EP.logout) return { ok: true };
-    if (path === EP.me) return { admin: this.admin };
-    if (path === EP.presence) { db.presence = !!body.online; this.save(db); return { ok: true }; }
-    if (path === EP.canned) return { replies: CONFIG.DEFAULT_CANNED.map(r => ({ id: r.id, title: r.title, text: r.text })) };
-    if (path === EP.sessions && method === 'GET') {
-      let list = Object.values(db.sessions).map(s => this.view(s));
-      if (query.status && query.status !== 'all') list = list.filter(s => s.status === query.status);
-      if (query.q) { const q = query.q.toLowerCase(); list = list.filter(s => (s.user.name + ' ' + s.user.email + ' ' + s.topic).toLowerCase().includes(q)); }
-      list.sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt));
-      return { sessions: list, nextCursor: null };
-    }
-    const m = path.match(/^\/api\/admin\/sessions\/([^/]+)(?:\/(\w+))?$/);
-    if (!m) throw new ApiError('Not found', 404);
-    const s = db.sessions[decodeURIComponent(m[1])]; if (!s) throw new ApiError('Conversation not found', 404);
-    const act = m[2];
-    if (!act && method === 'GET') return { session: this.view(s) };
-    if (!act && method === 'PATCH') { if (body.priority) s.priority = body.priority; if (body.tags) s.tags = body.tags.slice(0, 12); this.save(db); return { session: this.view(s) }; }
-    if (act === 'messages' && method === 'GET') {
-      const after = Number(query.after) || 0;
-      return { messages: s.messages.filter(x => x.id > after), updates: s.messages.filter(x => x.id <= after && x.sender === 'admin').map(x => ({ id: x.id, status: x.status })), customer: { online: s.online, typing: s.typing }, closed: s.status === 'closed' };
-    }
-    if (act === 'messages' && method === 'POST') {
-      if (s.status === 'closed') throw new ApiError('Conversation is closed', 409);
-      const dup = s.messages.find(x => x.clientId && x.clientId === body.clientId); if (dup) return { message: dup };
-      const msg = this.add(s, { sender: 'admin', clientId: body.clientId, text: body.text || '', attachments: body.attachments || [], internal: !!body.internal, status: 'sent' });
-      this.save(db);
-      if (!msg.internal) {
-        const upd = st => { const d = this.db(), x = d.sessions[s.id]; if (!x) return; const mm = x.messages.find(z => z.id === msg.id); if (mm) mm.status = st; this.save(d); this.emit({ type: 'status', sessionId: s.id, id: msg.id, status: st }); };
-        setTimeout(() => upd('delivered'), 700);
-        if (s.online) setTimeout(() => upd('read'), 2600);
-      }
-      return { message: msg };
-    }
-    if (act === 'attachments') {
-      const f = form.get('file'); let url = '#';
-      if (/^image\//.test(f.type) && f.size < 1.5 * 1048576) url = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(f); });
-      return { attachment: { id: uid(), url, name: f.name, size: f.size, type: f.type } };
-    }
-    if (act === 'read') { s.adminReadUpTo = Math.max(s.adminReadUpTo || 0, Number(body.upToId) || 0); this.save(db); return { ok: true }; }
-    if (act === 'assign') { s.assignedTo = body.adminId ? { id: this.admin.id, name: this.admin.name } : null; this.save(db); return { session: this.view(s) }; }
-    if (act === 'close') { s.status = 'closed'; s.typing = false; this.save(db); return { session: this.view(s) }; }
-    if (act === 'reopen') { s.status = 'open'; this.save(db); return { session: this.view(s) }; }
-    return { ok: true };
-  },
-  /* Simulated customer activity so the live UI can be evaluated */
-  startSim() {
-    this.stopSim();
-    const t = (key, fn, ms) => this.simTimers.push(setTimeout(() => { this.simFired.add(key); fn(); }, ms));
-    const talk = sid => {
-      const d = this.db(), s = d.sessions[sid]; if (!s || s.status !== 'open') return;
-      const lines = ['Any update on this?', 'Also, what are your typical lead times?', 'Can someone call me about this?', 'Thanks, that works for me.', 'I can send photos of the site if that helps.'];
-      s.typing = true; this.save(d); this.emit({ type: 'typing', sessionId: sid, typing: true });
-      setTimeout(() => {
-        const d2 = this.db(), s2 = d2.sessions[sid]; if (!s2) return;
-        s2.typing = false; const msg = this.add(s2, { sender: 'user', text: lines[Math.floor(Math.random() * lines.length)], status: 'sent' }); this.save(d2);
-        this.emit({ type: 'typing', sessionId: sid, typing: false }); this.emit({ type: 'message', sessionId: sid, message: msg });
-      }, 2600);
-    };
-    t('new-visitor', () => {
-      const d = this.db(); if (d.sessions.sess_new1) return;
-      const s = d.sessions.sess_new1 = { id: 'sess_new1', user: { name: 'Elena Vasquez', email: 'elena.v@example.com', phone: '(520) 555-0163' }, topic: 'Request a quote / estimate', status: 'open', createdAt: nowISO(), assignedTo: null, priority: 'normal', tags: [], online: true, typing: false, adminReadUpTo: 0, seq: 0, messages: [],
-        meta: { page: 'https://example.com/', referrer: 'https://www.google.com/', userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 Mobile Safari/604.1', language: 'en-US', timezone: 'America/Phoenix' } };
-      const msg = this.add(s, { sender: 'user', text: 'Hello! I\'m planning a small commercial slab and would like pricing.', status: 'sent' }); this.save(d);
-      this.emit({ type: 'session', session: this.view(s) }); this.emit({ type: 'message', sessionId: s.id, message: msg });
-    }, 9000);
-    const loop = () => { const d = this.db(); const open = Object.values(d.sessions).filter(s => s.status === 'open' && s.online); if (open.length) talk(open[Math.floor(Math.random() * open.length)].id); t('loop-' + Date.now(), loop, 28000 + Math.random() * 20000); };
-    t('loop-start', loop, 20000);
-  },
-  stopSim() { this.simTimers.forEach(clearTimeout); this.simTimers = []; this.simFired.clear(); }
-};
+/** Render's free tier sleeps; /api/health answers 503 until MongoDB is connected. Wait it out. */
+let serverAwake = false;
+async function wakeServer(onWait) {
+  for (let i = 0; i < 14; i++) {
+    try { await Api.health(); serverAwake = true; return true; }
+    catch { if (i === 0 && onWait) onWait(); await sleep(i < 2 ? 2000 : 4000); }
+  }
+  return false;
+}
 
 /* ------------------------------ App state ------------------------------ */
 const S = {
@@ -922,10 +761,11 @@ $('#themeBtn').addEventListener('click', () => applyTheme(document.documentEleme
 applyTheme(document.documentElement.getAttribute('data-theme'));
 
 function paintSound() { const b = $('#soundBtn'); b.setAttribute('aria-pressed', S.sound); b.classList.toggle('on', S.sound); b.title = S.sound ? 'Sound on' : 'Sound off'; }
-$('#soundBtn').addEventListener('click', () => { S.sound = !S.sound; localStorage.setItem('mcac_admin_sound', S.sound ? '1' : '0'); paintSound(); toast(S.sound ? 'Notification sound on' : 'Notification sound off'); });
-let audioCtx;
+$('#soundBtn').addEventListener('click', () => { S.sound = !S.sound; try { localStorage.setItem('mcac_admin_sound', S.sound ? '1' : '0'); } catch {} paintSound(); toast(S.sound ? 'Notification sound on' : 'Notification sound off'); });
+let audioCtx, lastBeep = 0;
 function beep() {
-  if (!S.sound) return;
+  if (!S.sound || Date.now() - lastBeep < 1000) return;      // a new chat fires several events at once
+  lastBeep = Date.now();
   try {
     audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
     const o = audioCtx.createOscillator(), g = audioCtx.createGain(), t = audioCtx.currentTime;
@@ -965,9 +805,9 @@ function localStats() {
   return { open: all.length, unread: all.filter(s => s.unread > 0).length, onlineCustomers: all.filter(s => s.online).length };
 }
 function renderStats() {
-  const st = Object.assign(localStats(), S.serverStats || {}); const loc = localStats();
-  $('#stOpen').textContent = S.serverStats ? st.open : loc.open; $('#stWait').textContent = loc.unread; $('#stOnline').textContent = S.serverStats && st.onlineCustomers != null ? st.onlineCustomers : loc.onlineCustomers;
-  const all = [...S.sessions.values()], open = all.filter(s => s.status === 'open');
+  const loc = localStats(), st = Object.assign({}, loc, S.serverStats || {});
+  $('#stOpen').textContent = st.open; $('#stWait').textContent = loc.unread; $('#stOnline').textContent = st.onlineCustomers;
+  const open = [...S.sessions.values()].filter(s => s.status === 'open');
   $('#nOpen').textContent = open.length; $('#nMine').textContent = open.filter(s => s.assignedTo && S.admin && s.assignedTo.id === S.admin.id).length; $('#nUna').textContent = open.filter(s => !s.assignedTo).length;
   updateTitle();
 }
@@ -1002,8 +842,8 @@ function renderList() {
       h('div', { class: 'body' },
         h('div', { class: 's-top' }, h('span', { class: 's-name', text: s.user.name }), s.priority === 'high' ? h('span', { class: 's-flag', title: 'High priority' }, icon('i-flag', 'sm')) : null, h('span', { class: 's-time', text: listTime((s.lastMessage && s.lastMessage.createdAt) || s.updatedAt) })),
         h('div', { class: 's-row2' }, h('span', { class: 's-prev' + (typing ? ' typing' : ''), text: typing ? 'typing…' : previewOf(s) }), s.unread ? h('span', { class: 'badge', text: s.unread > 99 ? '99+' : s.unread }) : null),
-        h('div', { class: 's-tags' }, h('span', { class: 'chip', text: s.topic }), s.assignedTo ? h('span', { class: 'chip accent', title: 'Assigned to ' + s.assignedTo.name, text: initialsOf(s.assignedTo.name) }) : null)));
-    const li = h('li', null, btn); ul.append(li);
+        h('div', { class: 's-tags' }, h('span', { class: 'chip', text: s.topic }), (s.tags || []).slice(0, 2).map(t => h('span', { class: 'chip', text: '#' + t })), s.assignedTo ? h('span', { class: 'chip accent', title: 'Assigned to ' + s.assignedTo.name, text: initialsOf(s.assignedTo.name) }) : null)));
+    ul.append(h('li', null, btn));
   });
   if (S.nextCursor) ul.append(h('li', null, h('button', { class: 'btn ghost sm more', style: 'width:calc(100% - 12px)', type: 'button', text: 'Load more', onclick: () => loadSessions(true) })));
   renderStats();
@@ -1025,7 +865,7 @@ async function loadSessions(more) {
 /* ------------------------------ Thread handling ------------------------------ */
 function tUpsert(t, m) {
   const i = t.messages.findIndex(x => (m.id != null && x.id === m.id) || (m.clientId && x.clientId === m.clientId));
-  if (i >= 0) { const keepFiles = t.messages[i]; t.messages[i] = Object.assign({}, keepFiles, m); delete t.messages[i]._files; delete t.messages[i]._uploaded; return false; }
+  if (i >= 0) { t.messages[i] = Object.assign({}, t.messages[i], m); return false; }
   t.messages.push(m); return true;
 }
 const tSetLast = (t, id) => { if (id != null && (t.lastId == null || Number(id) > Number(t.lastId))) t.lastId = id; };
@@ -1033,6 +873,7 @@ const tSort = t => t.messages.sort((a, b) => new Date(a.createdAt) - new Date(b.
 
 async function openSession(id, opts = {}) {
   const s = S.sessions.get(id); if (!s) return;
+  stopTyping();
   S.activeId = id; S.pending = []; renderPending(); el.input.value = ''; autosize(); updateSendState(); hideCanned();
   $('#app').dataset.pane = 'chat'; closeInfoDrawer();
   try { history.replaceState(null, '', '#' + encodeURIComponent(id)); } catch { try { location.hash = encodeURIComponent(id); } catch {} }
@@ -1046,11 +887,12 @@ async function openSession(id, opts = {}) {
     if (!t.loaded) { t.messages = []; t.lastId = null; }
     (r.messages || []).forEach(m => { tUpsert(t, m); tSetLast(t, m.id); }); (r.updates || []).forEach(u => applyStatus(id, u.id, null, u.status)); t.loaded = true; tSort(t);
     if (r.customer) { s.online = !!r.customer.online; s.typing = !!r.customer.typing; }
+    if (r.closed && s.status !== 'closed') { s.status = 'closed'; renderComposerState(); renderList(); }
   } catch (e) { if (e.status === 404) { S.sessions.delete(id); closeConversationView(); renderList(); return toast('That conversation no longer exists.', true); } toast('Could not load messages.', true, { label: 'Retry', fn: () => openSession(id) }); }
   if (S.activeId !== id) return;
   renderThread(true); renderChatHeader(); markReadActive(); if (!opts.noFocus && window.innerWidth > 860) el.input.focus({ preventScroll: true });
 }
-function closeConversationView() { S.activeId = null; el.noSel.hidden = false; el.chatBody.hidden = true; el.chatBody.style.display = ''; $('#app').dataset.pane = 'list'; try { history.replaceState(null, '', location.pathname + location.search); } catch {} }
+function closeConversationView() { stopTyping(); S.activeId = null; el.noSel.hidden = false; el.chatBody.hidden = true; el.chatBody.style.display = ''; $('#app').dataset.pane = 'list'; try { history.replaceState(null, '', location.pathname + location.search); } catch {} }
 $('#backBtn').addEventListener('click', () => { $('#app').dataset.pane = 'list'; });
 
 function renderChatHeader() {
@@ -1065,7 +907,7 @@ function renderChatHeader() {
   if (s.typing && s.status === 'open') sub.append(h('span', { class: 'typ', text: 'typing…' }));
   else sub.append((s.online ? 'Online now' : 'Offline') + ' · ' + s.topic);
   const mine = s.assignedTo && S.admin && s.assignedTo.id === S.admin.id;
-  const ab = $('#assignBtn'); ab.classList.toggle('on', !!mine); ab.title = ab.ariaLabel = mine ? 'Unassign' : 'Assign to me'; ab.setAttribute('aria-label', ab.title); ab.disabled = s.status === 'closed';
+  const ab = $('#assignBtn'); ab.classList.toggle('on', !!mine); ab.title = mine ? 'Unassign' : 'Assign to me'; ab.setAttribute('aria-label', ab.title); ab.disabled = s.status === 'closed';
   const fb = $('#flagBtn'); fb.classList.toggle('on', s.priority === 'high'); fb.setAttribute('aria-pressed', s.priority === 'high');
   const cb = $('#closeBtn'); cb.hidden = s.status === 'closed';
 }
@@ -1077,6 +919,7 @@ function renderComposerState() {
   el.input.placeholder = S.mode === 'note' ? 'Write an internal note (only staff can see this)…' : 'Reply to customer…  (type / for canned replies)';
   $('#composeHint').innerHTML = S.mode === 'note' ? '<b>Internal note</b> · never shown to the customer' : '<kbd>Enter</kbd> to send · <kbd>Shift</kbd>+<kbd>Enter</kbd> new line · <kbd>/</kbd> canned replies';
   $('#attachBtn').hidden = S.mode === 'note'; $('#cannedBtn').hidden = S.mode === 'note';
+  if (closed) stopTyping();
 }
 
 /* ---------------------------- Message rendering ---------------------------- */
@@ -1086,24 +929,23 @@ function tickEl(m) {
   else if (m.status === 'sent') w.append(icon('i-check')); else { w.append(icon('i-checks')); if (m.status === 'read') w.classList.add('read'); }
   return w;
 }
-/* FIX: retry a failed message by re-POSTing with the same clientId (server dedupes). */
+/* Retry re-POSTs with the same clientId; the server de-duplicates on it. */
 async function deliver(sid, m) {
   const s = S.sessions.get(sid); if (!s) return;
   m.status = 'sending'; renderThread();
   try {
     const r = await Api.send(sid, { clientId: m.clientId || uid(), text: m.text || '', attachments: m.attachments || [], internal: !!m.internal });
-    Object.assign(m, r.message); m._uploaded = true; renderThread();
+    Object.assign(m, r.message); renderThread();
   } catch (e) {
     m.status = 'failed'; renderThread(); toast('Could not send message: ' + (e.message || 'Network error'), true);
   }
 }
 function attNode(a) {
-  const url = safeUrl(a.url || '', true);
-  if (/^image\//.test(a.type || '') && url && url !== '#') {
+  const url = safeUrl(a.url || '');
+  if (/^image\//.test(a.type || '') && url) {
     return h('img', { class: 'att-img', src: url, alt: a.name || 'Image attachment', loading: 'lazy', onclick: () => { const lb = $('#lightbox'); $('img', lb).src = url; lb.showModal(); } });
   }
-  const ok = url && url !== '#';
-  return h(ok ? 'a' : 'div', ok ? { class: 'att-file', href: url, target: '_blank', rel: 'noopener noreferrer', download: a.name || '' } : { class: 'att-file' },
+  return h(url ? 'a' : 'div', url ? { class: 'att-file', href: url, target: '_blank', rel: 'noopener noreferrer', download: a.name || '' } : { class: 'att-file' },
     icon('i-file'), h('div', null, h('div', { class: 'nm', text: a.name || 'File' }), h('small', { text: a.size ? fmtSize(a.size) : '' })));
 }
 function renderThread(stick) {
@@ -1135,11 +977,11 @@ function renderThread(stick) {
 }
 function scrollBottom(smooth) { const b = el.messages; b.style.scrollBehavior = smooth ? 'smooth' : 'auto'; b.scrollTop = b.scrollHeight; S.unseen = 0; updateJump(); }
 function updateJump() { const b = el.messages; const away = b.scrollHeight - b.scrollTop - b.clientHeight > 240; el.jump.hidden = !away; el.jumpBadge.hidden = !S.unseen; el.jumpBadge.textContent = S.unseen; if (!away) S.unseen = 0; }
-el.messages.addEventListener('scroll', debounce(() => { updateJump(); if (!el.jump.hidden === false) markReadActive(); }, 80));
+el.messages.addEventListener('scroll', debounce(() => { updateJump(); if (el.jump.hidden) markReadActive(); }, 80));
 el.jump.addEventListener('click', () => scrollBottom(true));
 
 /* ------------------------------ Live events ------------------------------ */
-/* FIX: applyStatus now patches the tick element in place instead of re-rendering the entire thread. */
+/* Patches the tick in place instead of re-rendering the whole thread. */
 function applyStatus(sid, id, clientId, status) {
   const t = S.threads.get(sid); if (!t) return; const order = { sending: 0, sent: 1, delivered: 2, read: 3 };
   const m = t.messages.find(x => (id != null && x.id === id) || (clientId && x.clientId === clientId));
@@ -1147,27 +989,25 @@ function applyStatus(sid, id, clientId, status) {
   if ((order[status] ?? 0) < (order[m.status] ?? 0)) return;
   m.status = status;
   if (sid !== S.activeId) return;
-  // Patch the tick in place — find the meta-line by data-msg-id / data-client-id.
   const sel = id != null
     ? `.meta-line[data-msg-id="${id}"]`
     : `.meta-line[data-client-id="${String(clientId).replace(/"/g, '\\"')}"]`;
   const meta = el.messages.querySelector(sel);
   if (!meta) { renderThread(); return; }
-  const oldTick = meta.querySelector('.ticks');
-  const oldRetry = meta.querySelector('.retry');
+  const oldTick = meta.querySelector('.ticks'), oldRetry = meta.querySelector('.retry');
   if (oldTick) oldTick.remove();
   if (oldRetry) oldRetry.remove();
   meta.append(tickEl(m));
-  if (m.status === 'failed') {
-    meta.append(h('button', { type: 'button', class: 'retry', text: 'Retry', onclick: () => deliver(sid, m) }));
-  }
+  if (m.status === 'failed') meta.append(h('button', { type: 'button', class: 'retry', text: 'Retry', onclick: () => deliver(sid, m) }));
 }
 function isViewing(sid) { return S.activeId === sid && !document.hidden && document.hasFocus() && !(window.innerWidth <= 860 && $('#app').dataset.pane !== 'chat'); }
 function onMessage(sid, m) {
   const s = S.sessions.get(sid), t = S.threads.get(sid); let isNew = true;
   if (t && t.loaded) { isNew = tUpsert(t, m); tSetLast(t, m.id); tSort(t); }
   if (!s) { Api.session(sid).then(r => { upsertSession(r.session); renderList(); }).catch(() => {}); return; }
-  s.lastMessage = { text: m.text, sender: m.sender, internal: !!m.internal, hasAttachment: !!(m.attachments && m.attachments.length), createdAt: m.createdAt }; s.updatedAt = m.createdAt;
+  if (m.sender !== 'system') {      // system notes never change the list preview or ordering
+    s.lastMessage = { text: m.text, sender: m.sender, internal: !!m.internal, hasAttachment: !!(m.attachments && m.attachments.length), createdAt: m.createdAt }; s.updatedAt = m.createdAt;
+  }
   if (m.sender === 'user' && isNew) {
     s.typing = false;
     if (isViewing(sid)) { const b = el.messages; if (b.scrollHeight - b.scrollTop - b.clientHeight > 240) { S.unseen++; } markReadActive(); }
@@ -1177,8 +1017,14 @@ function onMessage(sid, m) {
 }
 function handleEvent(ev) {
   switch (ev.type) {
-    case 'session': { const had = S.sessions.has(ev.session.id); const prev = S.sessions.get(ev.session.id); upsertSession(ev.session); if (!had) { beep(); toast('New chat from ' + ev.session.user.name, false, { label: 'Open', fn: () => openSession(ev.session.id) }); desktopNotify('New chat', ev.session.user.name + ' · ' + ev.session.topic, ev.session.id); }
-      if (prev && prev.status !== ev.session.status && ev.session.id === S.activeId) renderComposerState(); renderList(); if (ev.session.id === S.activeId) { renderChatHeader(); renderInfo(); } break; }
+    case 'session': {
+      const had = S.sessions.has(ev.session.id), prev = S.sessions.get(ev.session.id);
+      upsertSession(ev.session);
+      const fresh = !had && ev.session.status === 'open' && Date.now() - new Date(ev.session.createdAt) < 120000;
+      if (fresh) { beep(); toast('New chat from ' + ev.session.user.name, false, { label: 'Open', fn: () => openSession(ev.session.id) }); desktopNotify('New chat', ev.session.user.name + ' · ' + ev.session.topic, ev.session.id); }
+      if (prev && prev.status !== ev.session.status && ev.session.id === S.activeId) renderComposerState();
+      renderList(); if (ev.session.id === S.activeId) { renderChatHeader(); renderInfo(); }
+      break; }
     case 'message': onMessage(ev.sessionId, ev.message); break;
     case 'status': applyStatus(ev.sessionId, ev.id, ev.clientId, ev.status); break;
     case 'typing': { const s = S.sessions.get(ev.sessionId); if (s) { s.typing = !!ev.typing; renderList(); if (ev.sessionId === S.activeId) { renderChatHeader(); renderThread(); } } break; }
@@ -1192,14 +1038,13 @@ function handleEvent(ev) {
 const RT = {
   ws: null, hb: null, retry: 0, reconTimer: null, pollList: null, pollThread: null, stopped: true, wsOk: false,
   start() {
-    this.stopped = false;
-    if (CONFIG.USE_MOCK) { Mock.attach(handleEvent); Mock.startSim(); setConn('ok', 'Live (demo)'); return; }
+    this.stop(); this.stopped = false; this.retry = 0;
     if (CONFIG.USE_WEBSOCKET && 'WebSocket' in window) this.connect(); else this.poll();
   },
-  stop() { this.stopped = true; clearTimeout(this.reconTimer); clearTimeout(this.pollList); clearTimeout(this.pollThread); clearInterval(this.hb); if (this.ws) { try { this.ws.onclose = null; this.ws.close(); } catch {} this.ws = null; } if (CONFIG.USE_MOCK) Mock.stopSim(); },
+  stop() { this.stopped = true; this.wsOk = false; clearTimeout(this.reconTimer); clearTimeout(this.pollList); clearTimeout(this.pollThread); clearInterval(this.hb); if (this.ws) { try { this.ws.onclose = null; this.ws.close(); } catch {} this.ws = null; } },
   url() {
-    let base = CONFIG.WS_URL || (CONFIG.API_BASE ? CONFIG.API_BASE.replace(/^http/i, 'ws') : (location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host);
-    return `${base.replace(/\/$/, '')}${EP.ws}?token=${encodeURIComponent(Api.token)}`;
+    const base = CONFIG.WS_URL || API_BASE.replace(/^http/i, 'ws');
+    return `${base.replace(/\/+$/, '')}${EP.ws}?token=${encodeURIComponent(Api.token)}`;
   },
   connect() {
     if (this.stopped) return; setConn('wait', 'Connecting…');
@@ -1225,10 +1070,10 @@ const RT = {
 async function refreshList() {
   try {
     const r = await Api.sessions({ status: 'all', limit: CONFIG.PAGE_SIZE });
-    const before = new Map([...S.sessions].map(([k, v]) => [k, v]));
+    const before = new Map(S.sessions);
     (r.sessions || []).forEach(sv => {
       const prev = before.get(sv.id);
-      if (!prev) { beep(); desktopNotify('New chat', sv.user.name + ' · ' + sv.topic, sv.id); }
+      if (!prev) { if (sv.status === 'open') { beep(); desktopNotify('New chat', sv.user.name + ' · ' + sv.topic, sv.id); } }
       else if (prev.unread < sv.unread && sv.id !== S.activeId) { beep(); desktopNotify(sv.user.name, (sv.lastMessage && sv.lastMessage.text) || 'New message', sv.id); }
       upsertSession(sv);
     });
@@ -1246,10 +1091,21 @@ async function syncActive() {
   } catch {}
   if (!RT.wsOk && !RT.stopped) RT.pollThread = setTimeout(syncActive, document.hidden ? CONFIG.POLL_HIDDEN_MS : CONFIG.POLL_THREAD_MS);
 }
-async function resync() { await refreshList(); if (S.activeId) { const t = thread(S.activeId); try { const r = await Api.messages(S.activeId, t.lastId || 0); (r.messages || []).forEach(m => { tUpsert(t, m); tSetLast(t, m.id); }); tSort(t); renderThread(); } catch {} } }
+async function resync() {
+  await refreshList();
+  if (S.activeId) {
+    const t = thread(S.activeId), s = active();
+    try {
+      const r = await Api.messages(S.activeId, t.lastId || 0);
+      (r.messages || []).forEach(m => { tUpsert(t, m); tSetLast(t, m.id); }); (r.updates || []).forEach(u => applyStatus(S.activeId, u.id, null, u.status)); tSort(t);
+      if (r.customer && s) { s.online = !!r.customer.online; s.typing = !!r.customer.typing; }
+      renderThread(); renderChatHeader();
+    } catch {}
+  }
+}
 
 /* --------------------------------- Read marks --------------------------------- */
-/* FIX: optimistic update, rollback on server error. */
+/* Optimistic update; rolled back if the server rejects the read receipt. */
 const markReadActive = debounce(async () => {
   const s = active(); if (!s || document.hidden || !document.hasFocus() || s.status === 'closed') return;
   if (window.innerWidth <= 860 && $('#app').dataset.pane !== 'chat') return;
@@ -1258,19 +1114,28 @@ const markReadActive = debounce(async () => {
   if (last.id === t.lastReadSent && !s.unread) return;
   const prevUnread = s.unread;
   s.unread = 0; t.lastReadSent = last.id; renderList();
-  try {
-    await Api.read(s.id, last.id);
-  } catch {
-    // FIX: rollback the badge if the server rejected the read receipt.
-    s.unread = prevUnread; t.lastReadSent = undefined; renderList();
-  }
+  try { await Api.read(s.id, last.id); }
+  catch { s.unread = prevUnread; t.lastReadSent = undefined; renderList(); }
 }, 300);
+window.addEventListener('focus', () => markReadActive());
+
+/* --------------------------------- Typing (to customer) --------------------------------- */
+let typingOn = false, typingSid = null, typingIdle = null, typingTick = null;
+function startTyping() {
+  const s = active(); if (!s || s.status === 'closed' || S.mode === 'note') return;
+  if (!typingOn || typingSid !== s.id) { if (typingOn) Api.typing(typingSid, false); typingOn = true; typingSid = s.id; Api.typing(s.id, true); }
+  clearTimeout(typingIdle); typingIdle = setTimeout(stopTyping, CONFIG.TYPING_IDLE_MS);
+  if (!typingTick) typingTick = setInterval(() => { if (typingOn) Api.typing(typingSid, true); }, CONFIG.TYPING_REFRESH_MS);
+}
+function stopTyping() {
+  clearTimeout(typingIdle); clearInterval(typingTick); typingTick = null;
+  if (typingOn) { typingOn = false; Api.typing(typingSid, false); }
+}
 
 /* --------------------------------- Composer --------------------------------- */
 function autosize() { el.input.style.height = 'auto'; el.input.style.height = Math.min(el.input.scrollHeight, 160) + 'px'; }
 function updateSendState() {
-  // FIX: block send while attachments are still uploading.
-  const uploading = S.pending.some(p => !p._uploaded);
+  const uploading = S.pending.some(p => !p._uploaded);   // block send while attachments upload
   el.send.disabled = uploading || (!el.input.value.trim() && !S.pending.length);
   const len = el.input.value.length, near = len > CONFIG.MAX_MESSAGE_LENGTH * 0.85; el.count.hidden = !near; el.count.textContent = len + '/' + CONFIG.MAX_MESSAGE_LENGTH; el.count.classList.toggle('warn', len > CONFIG.MAX_MESSAGE_LENGTH);
 }
@@ -1288,45 +1153,53 @@ function renderPending() {
   });
 }
 function queueFile(f) {
+  const sid = S.activeId; if (!sid || S.mode === 'note') return;
   if (f.size > CONFIG.MAX_FILE_MB * 1048576) return toast(`"${f.name}" is too large (max ${CONFIG.MAX_FILE_MB} MB)`, true);
   if (!CONFIG.ALLOWED_FILE_TYPES.includes(f.type)) return toast(`"${f.name}" is an unsupported file type`, true);
   if (S.pending.length >= CONFIG.MAX_FILES) return toast(`You can attach at most ${CONFIG.MAX_FILES} files`, true);
   const item = { name: f.name, size: f.size, type: f.type, file: f, _uploaded: false };
   if (/^image\//.test(f.type)) { try { item.previewUrl = URL.createObjectURL(f); } catch {} }
   S.pending.push(item); renderPending(); updateSendState();
-  const sid = S.activeId; if (!sid) return;
-  Api.upload(sid, f).then(r => { item.id = r.attachment.id; item.url = r.attachment.url; item._uploaded = true; renderPending(); updateSendState(); })
-    .catch(e => { toast('Upload failed: ' + (e.message || ''), true); S.pending = S.pending.filter(x => x !== item); renderPending(); updateSendState(); });
+  Api.upload(sid, f).then(r => {
+    if (!S.pending.includes(item)) return;                 // removed or conversation changed meanwhile
+    item.id = r.attachment.id; item.url = r.attachment.url; item._uploaded = true; renderPending(); updateSendState();
+  }).catch(e => { toast('Upload failed: ' + (e.message || ''), true); S.pending = S.pending.filter(x => x !== item); renderPending(); updateSendState(); });
 }
 async function send() {
   const s = active(); if (!s || s.status === 'closed') return;
   const text = el.input.value.trim(); if (!text && !S.pending.length) return;
   if (S.pending.some(p => !p._uploaded)) return toast('Wait for attachments to finish uploading.', true);
+  if (text.length > CONFIG.MAX_MESSAGE_LENGTH) return toast(`Message is too long (max ${CONFIG.MAX_MESSAGE_LENGTH} characters).`, true);
+  stopTyping();
   const internal = S.mode === 'note';
   const clientId = uid();
-  const attachments = S.pending.filter(p => p._uploaded).map(p => ({ id: p.id, url: p.url, name: p.name, size: p.size, type: p.type }));
+  const attachments = internal ? [] : S.pending.filter(p => p._uploaded).map(p => ({ id: p.id, url: p.url, name: p.name, size: p.size, type: p.type }));
   const m = { id: null, clientId, sender: 'admin', internal, text, attachments, createdAt: nowISO(), status: 'sending' };
   const t = thread(s.id); tUpsert(t, m); tSort(t); renderThread(true);
   el.input.value = ''; autosize(); S.pending = []; renderPending(); updateSendState();
   try {
     const r = await Api.send(s.id, { clientId, text, attachments, internal });
     const i = t.messages.findIndex(x => x.clientId === clientId);
-    if (i >= 0) Object.assign(t.messages[i], r.message);
-    if (!internal) { s.lastMessage = { text, sender: 'admin', internal: false, hasAttachment: attachments.length > 0, createdAt: r.message.createdAt }; s.updatedAt = r.message.createdAt; }
-    renderThread(); renderList();
+    if (i >= 0) t.messages[i] = Object.assign({}, t.messages[i], r.message);
+    tSetLast(t, r.message.id);
+    s.lastMessage = { text, sender: 'admin', internal, hasAttachment: attachments.length > 0, createdAt: r.message.createdAt }; s.updatedAt = r.message.createdAt;
+    if (s.id === S.activeId) renderThread(); renderList();
   } catch (e) {
     const i = t.messages.findIndex(x => x.clientId === clientId);
     if (i >= 0) t.messages[i].status = 'failed';
-    renderThread(); toast('Could not send: ' + (e.message || 'Network error'), true);
+    if (s.id === S.activeId) renderThread();
+    if (e.status === 409) { s.status = 'closed'; renderComposerState(); renderChatHeader(); renderList(); toast('This conversation was closed.', true); }
+    else toast('Could not send: ' + (e.message || 'Network error'), true);
   }
 }
 function hideCanned() { el.canned.hidden = true; }
 function showCanned(filter) {
-  const list = S.canned.filter(c => !filter || c.title.toLowerCase().includes(filter.toLowerCase()) || c.text.toLowerCase().includes(filter.toLowerCase()));
+  const f = (filter || '').toLowerCase();
+  const list = S.canned.filter(c => !f || c.title.toLowerCase().includes(f) || c.text.toLowerCase().includes(f));
   el.canned.textContent = '';
   el.canned.append(h('h4', { text: 'Canned replies' }));
   if (!list.length) el.canned.append(h('div', { class: 'none', text: 'No matching canned replies' }));
-  list.forEach(c => el.canned.append(h('button', { type: 'button', onclick: () => {
+  list.forEach(c => el.canned.append(h('button', { type: 'button', onmousedown: e => e.preventDefault(), onclick: () => {
     const s = active(); if (!s) return;
     const fill = c.text.replace(/\{\{name\}\}/g, firstName(s.user.name)).replace(/\{\{email\}\}/g, s.user.email || '').replace(/\{\{agent\}\}/g, (S.admin && S.admin.name) || 'Support');
     el.input.value = fill; autosize(); updateSendState(); hideCanned(); el.input.focus();
@@ -1335,33 +1208,42 @@ function showCanned(filter) {
 }
 $('#cannedBtn').addEventListener('click', () => { if (el.canned.hidden) showCanned(''); else hideCanned(); });
 $('#modeReply').addEventListener('click', () => { S.mode = 'reply'; renderComposerState(); });
-$('#modeNote').addEventListener('click', () => { S.mode = 'note'; renderComposerState(); });
+$('#modeNote').addEventListener('click', () => { stopTyping(); S.mode = 'note'; S.pending = []; renderPending(); updateSendState(); renderComposerState(); });
 $('#attachBtn').addEventListener('click', () => $('#fileInput').click());
 $('#fileInput').addEventListener('change', e => { [...e.target.files].forEach(queueFile); e.target.value = ''; });
-el.input.addEventListener('input', () => { autosize(); updateSendState(); const v = el.input.value; if (v.startsWith('/')) showCanned(v.slice(1)); else hideCanned(); });
+el.input.addEventListener('input', () => {
+  autosize(); updateSendState();
+  const v = el.input.value;
+  if (v.startsWith('/')) showCanned(v.slice(1)); else hideCanned();
+  if (v.trim() && !v.startsWith('/')) startTyping(); else stopTyping();
+});
 el.input.addEventListener('keydown', e => {
-  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); }
+  if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (!el.send.disabled) send(); }
   if (e.key === 'Escape') hideCanned();
 });
-el.input.addEventListener('blur', () => setTimeout(hideCanned, 150));
-el.composer.addEventListener('submit', e => { e.preventDefault(); send(); });
+el.input.addEventListener('paste', e => { const fs = [...((e.clipboardData && e.clipboardData.files) || [])]; if (fs.length && S.mode === 'reply') { e.preventDefault(); fs.forEach(queueFile); } });
+el.input.addEventListener('blur', () => { setTimeout(hideCanned, 150); stopTyping(); });
+el.composer.addEventListener('submit', e => { e.preventDefault(); if (!el.send.disabled) send(); });
 
 /* ------------------------------ Drag & drop ------------------------------ */
 let dragDepth = 0;
-el.chatCol.addEventListener('dragenter', e => { if (![...e.dataTransfer.types].includes('Files')) return; e.preventDefault(); dragDepth++; el.drop.hidden = false; });
+el.chatCol.addEventListener('dragenter', e => { if (!S.activeId || S.mode === 'note' || ![...e.dataTransfer.types].includes('Files')) return; e.preventDefault(); dragDepth++; el.drop.hidden = false; });
 el.chatCol.addEventListener('dragleave', e => { e.preventDefault(); if (--dragDepth <= 0) { dragDepth = 0; el.drop.hidden = true; } });
 el.chatCol.addEventListener('dragover', e => { e.preventDefault(); });
-el.chatCol.addEventListener('drop', e => { e.preventDefault(); dragDepth = 0; el.drop.hidden = true; [...e.dataTransfer.files].forEach(queueFile); });
+el.chatCol.addEventListener('drop', e => { e.preventDefault(); dragDepth = 0; el.drop.hidden = true; if (S.mode === 'reply') [...e.dataTransfer.files].forEach(queueFile); });
 
 /* ------------------------------- Info panel ------------------------------- */
+async function saveTags(s, tags) {
+  try { const r = await Api.patch(s.id, { tags }); upsertSession(r.session); renderInfo(); renderList(); }
+  catch (e) { toast('Could not update tags: ' + (e.message || ''), true); }
+}
 function renderInfo() {
   const s = active(); if (!s) return;
   const box = el.infoBody; box.textContent = '';
-  const cust = h('div', { class: 'cust' },
+  box.append(h('div', { class: 'cust' },
     h('div', { class: 'avatar', style: 'background:' + avatarBg(s.user.name) }, initialsOf(s.user.name)),
     h('h3', { text: s.user.name }),
-    h('div', { class: 'sub', text: s.online ? 'Online now' : 'Offline' }));
-  box.append(cust);
+    h('div', { class: 'sub', text: s.online ? 'Online now' : 'Offline' })));
   const card = h('div', { class: 'card' }, h('h4', { text: 'Contact' }));
   const kv = h('dl', { class: 'kv' });
   kv.append(h('dt', { text: 'Email' }), s.user.email ? h('dd', null, h('a', { href: 'mailto:' + s.user.email, text: s.user.email })) : h('dd', { text: '—' }));
@@ -1369,10 +1251,25 @@ function renderInfo() {
   kv.append(h('dt', { text: 'Topic' }), h('dd', { text: s.topic }));
   kv.append(h('dt', { text: 'Started' }), h('dd', { text: new Date(s.createdAt).toLocaleString() }));
   card.append(kv); box.append(card);
+
+  const tagCard = h('div', { class: 'card' }, h('h4', { text: 'Tags' }));
+  const tagBox = h('div', { class: 'tags' });
+  (s.tags || []).forEach(t => tagBox.append(h('span', { class: 'tag' }, t, h('button', { type: 'button', 'aria-label': 'Remove tag ' + t, onclick: () => saveTags(s, (s.tags || []).filter(x => x !== t)) }, icon('i-x', 'sm')))));
+  const inp = h('input', { class: 'tag-input', type: 'text', maxlength: '30', placeholder: 'Add tag…', 'aria-label': 'Add tag' });
+  inp.addEventListener('keydown', e => {
+    if (e.key !== 'Enter') return; e.preventDefault();
+    const v = inp.value.trim(); if (!v) return;
+    if ((s.tags || []).length >= 12) return toast('Up to 12 tags per conversation.', true);
+    if ((s.tags || []).includes(v)) { inp.value = ''; return; }
+    saveTags(s, [...(s.tags || []), v]);
+  });
+  tagBox.append(inp); tagCard.append(tagBox); box.append(tagCard);
+
   if (s.meta && (s.meta.page || s.meta.referrer || s.meta.userAgent)) {
     const meta = h('div', { class: 'card' }, h('h4', { text: 'Session' }));
     const mkv = h('dl', { class: 'kv' });
-    if (s.meta.page) mkv.append(h('dt', { text: 'Page' }), h('dd', null, h('a', { href: s.meta.page, target: '_blank', rel: 'noopener noreferrer', text: s.meta.page })));
+    const page = safeUrl(s.meta.page);
+    if (page) mkv.append(h('dt', { text: 'Page' }), h('dd', null, h('a', { href: page, target: '_blank', rel: 'noopener noreferrer', text: page })));
     if (s.meta.referrer) mkv.append(h('dt', { text: 'Referrer' }), h('dd', { text: s.meta.referrer }));
     if (s.meta.language) mkv.append(h('dt', { text: 'Language' }), h('dd', { text: s.meta.language }));
     if (s.meta.timezone) mkv.append(h('dt', { text: 'Timezone' }), h('dd', { text: s.meta.timezone }));
@@ -1394,12 +1291,12 @@ $('#closeBtn').addEventListener('click', () => { const s = active(); if (s) { $(
 $('#cdCancel').addEventListener('click', () => $('#closeDialog').close());
 $('#cdOk').addEventListener('click', async () => {
   const s = active(); $('#closeDialog').close(); if (!s) return;
-  try { const r = await Api.close(s.id); upsertSession(r.session); renderChatHeader(); renderComposerState(); renderList(); toast('Conversation closed'); }
+  try { const r = await Api.close(s.id); upsertSession(r.session); renderChatHeader(); renderComposerState(); renderList(); renderInfo(); toast('Conversation closed'); }
   catch (e) { toast('Could not close: ' + (e.message || ''), true); }
 });
 $('#reopenBtn').addEventListener('click', async () => {
   const s = active(); if (!s) return;
-  try { const r = await Api.reopen(s.id); upsertSession(r.session); renderChatHeader(); renderComposerState(); renderList(); toast('Conversation reopened'); }
+  try { const r = await Api.reopen(s.id); upsertSession(r.session); renderChatHeader(); renderComposerState(); renderList(); renderInfo(); toast('Conversation reopened'); }
   catch (e) { toast('Could not reopen: ' + (e.message || ''), true); }
 });
 function openInfoDrawer() { el.infoCol.classList.add('open'); el.scrim.classList.add('show'); }
@@ -1409,7 +1306,8 @@ $('#infoClose').addEventListener('click', closeInfoDrawer);
 el.scrim.addEventListener('click', closeInfoDrawer);
 
 /* -------------------------------- Login/logout -------------------------------- */
-function showLogin() { el.app.hidden = true; el.login.hidden = false; $('#demoHint').hidden = !CONFIG.USE_MOCK; $('#lEmail').focus(); }
+function setLoginNote(text) { $('#loginNote').hidden = !text; $('#loginNoteText').textContent = text || ''; }
+function showLogin(note) { el.app.hidden = true; el.login.hidden = false; setLoginNote(note); if (!note) $('#lEmail').focus(); }
 function showApp() { el.login.hidden = true; el.app.hidden = false; }
 $('#pwToggle').addEventListener('click', () => {
   const inp = $('#lPass'); const show = inp.type === 'password'; inp.type = show ? 'text' : 'password';
@@ -1421,32 +1319,42 @@ $('#loginForm').addEventListener('submit', async e => {
   if (!email || !password) { $('#loginErr').textContent = 'Enter your email and password.'; $('#loginErr').hidden = false; return; }
   const btn = $('#loginBtn'); btn.disabled = true; btn.querySelector('span').textContent = 'Signing in…';
   try {
+    if (!serverAwake) {
+      const ok = await wakeServer(() => setLoginNote('Waking up the server… this can take up to a minute on first use.'));
+      setLoginNote('');
+      if (!ok) throw new ApiError('The server did not respond. Please try again in a moment.', 0);
+    }
     const r = await Api.login({ email, password, remember: $('#lRemember').checked });
     Api.token = r.token; try { localStorage.setItem(CONFIG.TOKEN_KEY, r.token); } catch {}
-    S.admin = r.admin; afterLogin();
+    S.admin = r.admin; $('#lPass').value = ''; afterLogin();
   } catch (err) {
-    $('#loginErr').textContent = err.status === 0 ? 'Cannot reach the server. Check your connection and try again.' : (err.message || 'Sign in failed.');
+    $('#loginErr').textContent = err.status === 0 ? (err.message === 'Network error' ? 'Cannot reach the server. Check your connection and try again.' : err.message) : (err.message || 'Sign in failed.');
     $('#loginErr').hidden = false;
-    if (err.status === 0 && !CONFIG.USE_MOCK) toast('Cannot reach ' + (CONFIG.API_BASE || location.origin) + ' — is the backend running?', true);
   } finally { btn.disabled = false; btn.querySelector('span').textContent = 'Sign in'; }
 });
 $('#logoutBtn').addEventListener('click', async () => {
+  stopTyping();
   await Api.logout();
-  Api.token = null; S.admin = null; try { localStorage.removeItem(CONFIG.TOKEN_KEY); } catch {}
-  RT.stop(); S.sessions.clear(); S.threads.clear(); S.activeId = null; S.loadedList = false;
+  Api.token = null; Api.onUnauthorized = null; S.admin = null; try { localStorage.removeItem(CONFIG.TOKEN_KEY); } catch {}
+  RT.stop(); S.sessions.clear(); S.threads.clear(); S.activeId = null; S.loadedList = false; S.serverStats = null; S.nextCursor = null;
+  closeConversationView(); document.title = baseTitle;
   showLogin();
 });
+/** Returns true when the saved token is still valid. Only a real 401 discards the token. */
 async function tryResume() {
   let token = null; try { token = localStorage.getItem(CONFIG.TOKEN_KEY); } catch {}
   if (!token) return false;
   Api.token = token;
-  try { const r = await Api.me(); S.admin = r.admin; return true; } catch { Api.token = null; try { localStorage.removeItem(CONFIG.TOKEN_KEY); } catch {} return false; }
+  try { const r = await Api.me(); S.admin = r.admin; return true; }
+  catch (e) { Api.token = null; if (e.status === 401) { try { localStorage.removeItem(CONFIG.TOKEN_KEY); } catch {} } return false; }
 }
 async function afterLogin() {
   showApp();
   $('#meName').textContent = (S.admin && S.admin.name) || 'Agent';
   $('#meAvatar').textContent = initialsOf((S.admin && S.admin.name) || 'A');
-  Api.onUnauthorized = () => { toast('Session expired. Please sign in again.', true); Api.token = null; try { localStorage.removeItem(CONFIG.TOKEN_KEY); } catch {} RT.stop(); showLogin(); };
+  Api.onUnauthorized = () => { toast('Session expired. Please sign in again.', true); stopTyping(); Api.token = null; Api.onUnauthorized = null; try { localStorage.removeItem(CONFIG.TOKEN_KEY); } catch {} RT.stop(); showLogin(); };
+  S.available = true; $('#availBtn').classList.remove('away'); $('#availBtn').setAttribute('aria-pressed', 'true'); $('#availBtn span').textContent = 'Available';
+  renderList();
   try { const r = await Api.canned(); if (r.replies && r.replies.length) S.canned = r.replies; } catch {}
   await loadSessions(); RT.start();
   try { const hash = decodeURIComponent(location.hash.slice(1)); if (hash && S.sessions.has(hash)) openSession(hash); } catch {}
@@ -1462,9 +1370,10 @@ $('#availBtn').addEventListener('click', () => {
 
 /* --------------------------------- Shortcuts --------------------------------- */
 document.addEventListener('keydown', e => {
+  if (el.app.hidden) return;
   const inField = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement && document.activeElement.tagName);
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); el.search.focus(); el.search.select(); return; }
-  if (e.altKey && e.key === 'n') { e.preventDefault(); S.mode = S.mode === 'note' ? 'reply' : 'note'; renderComposerState(); return; }
+  if (e.altKey && e.key.toLowerCase() === 'n') { e.preventDefault(); S.mode = S.mode === 'note' ? 'reply' : 'note'; if (S.mode === 'note') { stopTyping(); S.pending = []; renderPending(); updateSendState(); } if (active()) renderComposerState(); return; }
   if (e.altKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
     const list = visibleSessions(); if (list.length < 2) return;
     e.preventDefault(); const i = list.findIndex(s => s.id === S.activeId); const next = e.key === 'ArrowDown' ? Math.min(list.length - 1, i + 1) : Math.max(0, i - 1);
@@ -1478,13 +1387,18 @@ $('#hdOk').addEventListener('click', () => $('#helpDialog').close());
 $('#lightbox').addEventListener('click', () => $('#lightbox').close());
 
 /* --------------------------------- Boot --------------------------------- */
-window.addEventListener('online', () => { S.online = true; if (!RT.stopped) RT.connect(); });
+window.addEventListener('online', () => { S.online = true; if (!RT.stopped && !RT.wsOk) RT.connect(); });
 window.addEventListener('offline', () => { S.online = false; setConn('bad', 'Offline'); });
-document.addEventListener('visibilitychange', () => { if (!document.hidden && !CONFIG.USE_MOCK && RT.wsOk === false && !RT.stopped) { try { RT.connect(); } catch {} } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !RT.stopped && !RT.wsOk) { clearTimeout(RT.reconTimer); RT.retry = 0; RT.connect(); } });
+window.addEventListener('beforeunload', stopTyping);
 
 paintSound(); paintNotif();
 
 (async () => {
+  let hasToken = false; try { hasToken = !!localStorage.getItem(CONFIG.TOKEN_KEY); } catch {}
+  if (!hasToken) { showLogin(); return; }
+  showLogin('Connecting to the server…');                    // saved session: wake the server, then resume
+  await wakeServer(() => setLoginNote('Waking up the server… this can take up to a minute on first use.'));
   const resumed = await tryResume();
   if (resumed) afterLogin(); else showLogin();
 })();
