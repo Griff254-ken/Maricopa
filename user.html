@@ -421,29 +421,15 @@ dialog.lightbox img{max-width:100%;max-height:86vh;display:block;border-radius:1
 <dialog id="lightbox" class="lightbox" aria-label="Image preview"><img alt=""></dialog>
 
 <script>
-/* =============================================================================
-   Maricopa Concrete — customer chat client
-   Backend contract (server.js):
-     GET    /api/health
-     GET    /api/chat/status
-     POST   /api/chat/sessions
-     GET    /api/chat/sessions/:id/messages?after=<seq>
-     POST   /api/chat/sessions/:id/messages
-     POST   /api/chat/sessions/:id/attachments   (multipart, field "file")
-     POST   /api/chat/sessions/:id/typing
-     POST   /api/chat/sessions/:id/read
-     POST   /api/chat/sessions/:id/close
-     WS     /ws/chat?sessionId=<sid>&token=<jwt>
-   ========================================================================== */
-(() => {
+
 'use strict';
 
-/* ------------------------------- CONFIG -------------------------------- */
+
 const CONFIG = {
-  API_BASE: 'https://c-back-1-w06u.onrender.com',   // NO trailing slash
+  API_BASE: 'https://chat-server-3kkd.onrender.com/',   
   HOME_URL: 'index.html',
   USE_WEBSOCKET: true,
-  REQUEST_TIMEOUT_MS: 45000,       // accommodates Render free-tier cold starts
+  REQUEST_TIMEOUT_MS: 45000,      
   UPLOAD_TIMEOUT_MS: 60000,
   POLL_MS: 3500,
   POLL_HIDDEN_MS: 12000,
