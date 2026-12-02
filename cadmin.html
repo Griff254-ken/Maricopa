@@ -550,26 +550,16 @@ dialog.lightbox img { max-width: 100%; max-height: 86vh; display: block; border-
 <dialog id="lightbox" class="lightbox" aria-label="Image preview"><img alt=""></dialog>
 
 <script>
-/* ==========================================================================
-   MARICOPA CONCRETE AND ALLIED COMPANY — Admin support console (admin.html)
-   Talks to server.js (Express + WebSocket + MongoDB Atlas).
 
-   REST (all except login send "Authorization: Bearer <token>"):
-     POST /api/admin/login   /logout   GET /me   POST /presence   GET /canned-replies
-     GET  /api/admin/sessions?status=&q=&limit=&cursor=     GET|PATCH /sessions/:id
-     POST /sessions/:id/assign | close | reopen | typing | read
-     GET|POST /sessions/:id/messages        POST /sessions/:id/attachments (multipart "file")
-   WebSocket /ws/admin?token=  ->  session | message | status | typing | presence | closed | stats
-   ========================================================================== */
 (() => {
 'use strict';
 
 /* ---------------------------- Configuration ---------------------------- */
 const CONFIG = {
-  API_BASE: 'https://c-back-1-w06u.onrender.com',   // NO trailing slash
-  WS_URL: '',                                        // leave empty: derived from API_BASE
+  API_BASE: 'https://chat-server-3kkd.onrender.com/',   
+  WS_URL: '',                                        
   USE_WEBSOCKET: true,
-  REQUEST_TIMEOUT_MS: 45000,                         // covers Render free-tier cold starts
+  REQUEST_TIMEOUT_MS: 45000,                         
   UPLOAD_TIMEOUT_MS: 60000,
   POLL_LIST_MS: 5000,
   POLL_THREAD_MS: 3000,
