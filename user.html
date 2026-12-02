@@ -73,7 +73,7 @@ a{color:var(--accent-700)}
 .contact a{color:#fff}
 .back-link{margin-top:auto;display:inline-flex;align-items:center;gap:8px;color:#c9c5bd;text-decoration:none;font-size:13.5px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1)}
 .back-link:hover{color:#fff}
-.contact+.back-link{margin-top:0;border:0;padding-top:0}
+.contact:not([hidden])+.back-link{margin-top:0;border:0;padding-top:0}
 
 /* ---------- Chat panel ---------- */
 .chat{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0}
@@ -94,10 +94,9 @@ a{color:var(--accent-700)}
   padding:9px 16px;font-size:13px;display:flex;align-items:center;gap:8px;
   background:#fff4e5;color:#8a4b00;border-bottom:1px solid var(--border);
 }
-.banner.warn{background:#fff4e5;color:#8a4b00}
 .banner.err{background:#fdecec;color:#8a1c1c}
 @media(prefers-color-scheme:dark){
-  .banner.warn{background:#33250f;color:#ffcf8a}
+  .banner{background:#33250f;color:#ffcf8a}
   .banner.err{background:#3a1414;color:#ffb4b4}
 }
 
@@ -421,21 +420,28 @@ dialog.lightbox img{max-width:100%;max-height:86vh;display:block;border-radius:1
 <dialog id="lightbox" class="lightbox" aria-label="Image preview"><img alt=""></dialog>
 
 <script>
-
+(() => {
 'use strict';
 
-
+/* =========================================================================
+   CONFIG
+   API_BASE must be the root URL of server.js (no trailing slash needed).
+   The server also needs CORS_ORIGINS to include the site hosting this page
+   (or be left empty to allow all origins).
+   ========================================================================= */
 const CONFIG = {
-  API_BASE: 'https://chat-server-3kkd.onrender.com/',   
+  API_BASE: 'https://chat-server-3kkd.onrender.com',
   HOME_URL: 'index.html',
   USE_WEBSOCKET: true,
-  REQUEST_TIMEOUT_MS: 45000,      
+  REQUEST_TIMEOUT_MS: 45000,
   UPLOAD_TIMEOUT_MS: 60000,
+  HEALTH_TIMEOUT_MS: 12000,
+  WAKE_ATTEMPTS: 10,              // Render free tier can take ~50s to wake
+  WAKE_GAP_MS: 4000,
   POLL_MS: 3500,
   POLL_HIDDEN_MS: 12000,
   WS_HEARTBEAT_MS: 25000,
   MAX_RECONNECT_MS: 30000,
-  WS_FAILS_BEFORE_POLL_ONLY: 3,
   TYPING_IDLE_MS: 2500,
   TYPING_REFRESH_MS: 1200,
   MAX_LEN: 2000,
@@ -460,11 +466,10 @@ const CONFIG = {
 
 /* ------------------------------- Utilities ----------------------------- */
 const $ = (s, r = document) => r.querySelector(s);
-const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const uid = () =>
-  (crypto && crypto.randomUUID)
-    ? crypto.randomUUID()
+  (window.crypto && window.crypto.randomUUID)
+    ? window.crypto.randomUUID()
     : 'c-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
 const nowISO = () => new Date().toISOString();
 const fmtTime = iso => {
@@ -485,26 +490,29 @@ const h = (tag, cls, txt) => {
 };
 const ls = {
   get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
-  set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
   del(k){ try { localStorage.removeItem(k); } catch {} }
 };
+const lsRaw = {
+  get(k){ try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v){ try { localStorage.setItem(k, v); } catch {} }
+};
 
-/* Build an absolute URL safely. Path may or may not start with "/". */
+/* Build an absolute API URL. Collapses stray slashes so we never send "//api/..." */
 function apiUrl(path, query){
   const base = CONFIG.API_BASE.replace(/\/+$/, '');
-  const p = String(path).replace(/^\/+/, '');
-  const url = new URL(p, base + '/');
+  const url = new URL(base + '/' + String(path).replace(/^\/+/, ''));
   if (query) Object.entries(query).forEach(([k, v]) => {
     if (v != null && v !== '') url.searchParams.set(k, v);
   });
   return url.toString();
 }
 
-/* Derive a WS origin from API_BASE regardless of http/https/ws/wss. */
+/* WebSocket origin derived from API_BASE (https -> wss, http -> ws). */
 function wsBase(){
   const b = CONFIG.API_BASE.replace(/\/+$/, '');
   if (/^wss?:\/\//i.test(b)) return b;
-  return b.replace(/^https?:\/\//i, m => m.toLowerCase() === 'https://' ? 'wss://' : 'ws://');
+  return b.replace(/^https?:\/\//i, m => (m.toLowerCase() === 'https://' ? 'wss://' : 'ws://'));
 }
 
 function dayLabel(iso){
@@ -528,10 +536,10 @@ function safeUrl(u){
   } catch { return ''; }
 }
 
-/* Linkify a text node — never uses innerHTML. */
+/* Linkify plain text safely (no innerHTML). */
 function linkify(parent, text){
   if (!text) return;
-  const re = /\b((?:https?:\/\/|www\.)[^\s<]+[^\s<.,;:!?)"'\]])|([\w.+-]+@[\w-]+\.[\w.-]+\.[a-z]{2,})/gi;
+  const re = /((?:https?:\/\/|www\.)[^\s<]+[^\s<.,;:!?)"'\]])|([\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,})/gi;
   let last = 0, m;
   while ((m = re.exec(text))) {
     if (m.index > last) parent.append(document.createTextNode(text.slice(last, m.index)));
@@ -591,9 +599,8 @@ const Api = {
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), timeout);
       try {
-        const res = await fetch(url, {
-          method, headers, body: payload, signal: ctrl.signal, credentials: 'include'
-        });
+        // Auth is a Bearer token, so no cookies are needed (keeps CORS simple).
+        const res = await fetch(url, { method, headers, body: payload, signal: ctrl.signal });
         clearTimeout(timer);
         const txt = await res.text();
         let data = null;
@@ -601,38 +608,36 @@ const Api = {
 
         if (!res.ok) {
           const msg = (data && (data.error || data.message)) || res.statusText || 'Request failed';
-          if (res.status >= 500 && attempt < retries) { await sleep(500 * 2 ** attempt); continue; }
+          if (res.status >= 500 && attempt < retries) { await sleep(600 * 2 ** attempt); continue; }
           throw new ApiError(msg, res.status);
         }
-        return data;
+        return data || {};
       } catch (e) {
         clearTimeout(timer);
         if (e instanceof ApiError) throw e;
-        if (attempt < retries) { await sleep(500 * 2 ** attempt); continue; }
-        const timedOut = e.name === 'AbortError';
-        throw new ApiError(timedOut ? 'Request timed out' : 'Network error', 0);
+        if (attempt < retries) { await sleep(600 * 2 ** attempt); continue; }
+        throw new ApiError(e.name === 'AbortError' ? 'Request timed out' : 'Network error', 0);
       }
     }
   },
-  health:   ()              => Api.request('GET',  '/api/health', { retries: 0, timeout: 8000 }),
-  status:   ()              => Api.request('GET',  '/api/chat/status', { retries: 1 }),
-  start:    b               => Api.request('POST', '/api/chat/sessions', { body: b }),
-  list:     (id, after)     => Api.request('GET',  `/api/chat/sessions/${encodeURIComponent(id)}/messages`,
-                                            { query: { after: after || 0 }, retries: 1 }),
-  send:     (id, b)         => Api.request('POST', `/api/chat/sessions/${encodeURIComponent(id)}/messages`,
-                                            { body: b, retries: 2 }),
-  upload:   (id, f)         => {
+  health: () => Api.request('GET', '/api/health', { timeout: CONFIG.HEALTH_TIMEOUT_MS }),
+  status: () => Api.request('GET', '/api/chat/status', { retries: 1 }),
+  start:  b  => Api.request('POST', '/api/chat/sessions', { body: b, retries: 1 }),
+  list:   (id, after) => Api.request('GET', `/api/chat/sessions/${encodeURIComponent(id)}/messages`,
+                                     { query: { after: after || 0 }, retries: 1 }),
+  send:   (id, b) => Api.request('POST', `/api/chat/sessions/${encodeURIComponent(id)}/messages`,
+                                 { body: b, retries: 2 }),
+  upload: (id, f) => {
     const fd = new FormData();
     fd.append('file', f, f.name);
     return Api.request('POST', `/api/chat/sessions/${encodeURIComponent(id)}/attachments`,
-                      { form: fd, timeout: CONFIG.UPLOAD_TIMEOUT_MS });
+                       { form: fd, timeout: CONFIG.UPLOAD_TIMEOUT_MS });
   },
-  typing:   (id, typing)    => Api.request('POST', `/api/chat/sessions/${encodeURIComponent(id)}/typing`,
-                                            { body: { typing } }).catch(() => {}),
-  read:     (id, upToId)    => Api.request('POST', `/api/chat/sessions/${encodeURIComponent(id)}/read`,
-                                            { body: { upToId } }).catch(() => {}),
-  close:    id              => Api.request('POST', `/api/chat/sessions/${encodeURIComponent(id)}/close`,
-                                            { body: {} })
+  typing: (id, typing) => Api.request('POST', `/api/chat/sessions/${encodeURIComponent(id)}/typing`,
+                                      { body: { typing } }).catch(() => {}),
+  read:   (id, upToId) => Api.request('POST', `/api/chat/sessions/${encodeURIComponent(id)}/read`,
+                                      { body: { upToId } }).catch(() => {}),
+  close:  id => Api.request('POST', `/api/chat/sessions/${encodeURIComponent(id)}/close`, { body: {} })
 };
 
 /* ------------------------------- State --------------------------------- */
@@ -643,11 +648,12 @@ const S = {
   adminTyping: false,
   lastId: null,
   closed: false,
-  sound: localStorage.getItem(CONFIG.SOUND_KEY) !== '0',
+  sound: lsRaw.get(CONFIG.SOUND_KEY) !== '0',
   pending: [],
   unseen: 0,
   lastReadSent: null,
-  online: navigator.onLine
+  online: navigator.onLine,
+  serverReady: false
 };
 
 /* ------------------------------- DOM refs ------------------------------ */
@@ -677,7 +683,7 @@ const session = {
 /* ------------------------------- Header UI ----------------------------- */
 function renderHead(){
   el.avatar.classList.toggle('online', S.adminOnline);
-  if (S.session) {
+  if (S.session && !S.closed) {
     el.headSub.textContent = S.adminTyping
       ? 'Typing…'
       : S.adminOnline
@@ -688,14 +694,13 @@ function renderHead(){
 function setBanner(text, kind){
   el.banner.hidden = !text;
   el.bannerText.textContent = text || '';
-  el.banner.classList.remove('warn','err');
+  el.banner.classList.remove('warn', 'err');
   if (text) el.banner.classList.add(kind || 'warn');
 }
 function setConn(ok){
   if (!S.online) return setBanner("You're offline. Messages will send once you reconnect.", 'warn');
   if (!ok) return setBanner('Reconnecting…', 'warn');
-  if (S.session && !S.closed) return setBanner('', '');
-  if (!S.session) return setBanner('', '');
+  setBanner('', '');
 }
 
 /* ------------------------------- Rendering ----------------------------- */
@@ -779,7 +784,7 @@ function render(stick){
     prev = m.sender;
   }
 
-  if (S.adminTyping){
+  if (S.adminTyping && !S.closed){
     const t = h('div', 'typing');
     t.setAttribute('aria-label', 'Support is typing');
     for (let i = 0; i < 3; i++) t.append(document.createElement('i'));
@@ -789,8 +794,8 @@ function render(stick){
   if (stick || near) scrollBottom();
   else updateJump();
 
-  el.quick.hidden = S.closed || S.messages.some(m => m.sender === 'user') || !CONFIG.QUICK_REPLIES.length;
-  el.saveBtn.hidden = !S.messages.some(m => m.sender !== 'system');
+  el.quick.hidden = S.closed || !S.session || S.messages.some(m => m.sender === 'user') || !CONFIG.QUICK_REPLIES.length;
+  el.saveBtn.hidden = !S.session || !S.messages.some(m => m.sender !== 'system');
 }
 function scrollBottom(smooth){
   const b = el.messages;
@@ -820,19 +825,27 @@ function downloadTranscript(){
   const a = h('a');
   a.href = URL.createObjectURL(new Blob([txt], { type: 'text/plain' }));
   a.download = 'maricopa-chat-transcript.txt';
+  document.body.append(a);
   a.click();
-  URL.revokeObjectURL(a.href);
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
 /* ------------------------------- Message state ------------------------- */
+const STATUS_ORDER = { failed: -1, sending: 0, sent: 1, delivered: 2, read: 3 };
+
 function upsert(m){
   const i = S.messages.findIndex(x =>
     (m.id != null && x.id === m.id) ||
     (m.clientId && x.clientId === m.clientId)
   );
   if (i >= 0){
-    S.messages[i] = Object.assign({}, S.messages[i], m);
-    delete S.messages[i]._files;
+    const old = S.messages[i];
+    const merged = Object.assign({}, old, m);
+    // never let a stale server copy downgrade a status we already know (e.g. read -> sent)
+    if ((STATUS_ORDER[m.status] ?? 0) < (STATUS_ORDER[old.status] ?? 0) && old.status !== 'failed') merged.status = old.status;
+    delete merged._files;
+    S.messages[i] = merged;
     return false;
   }
   S.messages.push(m);
@@ -841,11 +854,17 @@ function upsert(m){
 function setLast(id){
   if (id == null) return;
   const n = Number(id);
-  if (S.lastId == null || isNaN(n) || n > Number(S.lastId)) S.lastId = id;
+  if (S.lastId == null || (!isNaN(n) && n > Number(S.lastId))) S.lastId = id;
 }
-const sortMessages = () => S.messages.sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
+/* Server messages are ordered by their sequence id; local-only items stay at the end. */
+function sortMessages(){
+  const served = S.messages.filter(m => m.id != null).sort((a, b) => Number(a.id) - Number(b.id));
+  const local = S.messages.filter(m => m.id == null);
+  S.messages = served.concat(local);
+}
 
 function onServerMessage(m){
+  if (!m || m.internal) return;
   const isNew = upsert(m);
   setLast(m.id);
   sortMessages();
@@ -861,17 +880,16 @@ function onServerMessage(m){
   markRead();
 }
 function applyStatus(id, clientId, status){
-  const order = { sending: 0, sent: 1, delivered: 2, read: 3 };
   const m = S.messages.find(x =>
     (id != null && x.id === id) || (clientId && x.clientId === clientId)
   );
   if (!m) return;
-  if ((order[status] ?? 0) < (order[m.status] ?? 0)) return;
+  if ((STATUS_ORDER[status] ?? 0) < (STATUS_ORDER[m.status] ?? 0)) return;
   m.status = status;
   if (S.closed) return;
 
   let meta = null;
-  if (id != null) meta = el.messages.querySelector(`.meta[data-msg-id="${id}"]`);
+  if (id != null) meta = el.messages.querySelector(`.meta[data-msg-id="${CSS.escape(String(id))}"]`);
   if (!meta && clientId) meta = el.messages.querySelector(`.meta[data-client-id="${CSS.escape(String(clientId))}"]`);
   if (!meta) return render();
 
@@ -884,6 +902,7 @@ function applyStatus(id, clientId, status){
 
 /* ------------------------------- Sending ------------------------------- */
 async function deliver(msg){
+  if (!S.session) return;
   msg.status = 'sending';
   render(true);
   try {
@@ -899,16 +918,20 @@ async function deliver(msg){
       attachments: msg._uploaded
     });
     const sv = res.message || {};
+    const hadFiles = msg._uploaded.length > 0;
+    const uploaded = msg._uploaded;
     Object.assign(msg, sv, { clientId: msg.clientId, status: sv.status || 'sent' });
-    if (msg._uploaded.length) msg.attachments = msg._uploaded;
+    if (hadFiles && !(sv.attachments && sv.attachments.length)) msg.attachments = uploaded;
     delete msg._files;
     delete msg._uploaded;
     setLast(msg.id);
+    sortMessages();
   } catch (e){
     msg.status = 'failed';
     if ([401, 404, 410].includes(e.status)) return sessionLost(e.status === 410);
     if (e.status === 429) toast("You're sending messages too quickly. Please wait a moment.", { err: true });
-    else if (e.status === 413) toast("That file is too large.", { err: true });
+    else if (e.status === 413) toast('That file is too large.', { err: true });
+    else if (e.status === 415) toast(e.message || 'That file type is not supported.', { err: true });
     else toast('Message not sent. Tap Retry.', { err: true });
   }
   render(true);
@@ -920,9 +943,8 @@ function sendCurrent(textOverride){
   const files = textOverride != null ? [] : S.pending.slice();
   if (!text && !files.length) return;
 
-  const clientId = uid();
-  S.messages.push({
-    clientId,
+  const msg = {
+    clientId: uid(),
     sender: 'user',
     text,
     createdAt: nowISO(),
@@ -934,7 +956,8 @@ function sendCurrent(textOverride){
       type: f.type,
       url: isImg(f.type) ? URL.createObjectURL(f) : ''
     }))
-  });
+  };
+  S.messages.push(msg);
 
   if (textOverride == null){
     el.msgInput.value = '';
@@ -945,7 +968,7 @@ function sendCurrent(textOverride){
     ls.del(CONFIG.DRAFT_KEY);
   }
   stopTyping();
-  deliver(S.messages[S.messages.length - 1]);
+  deliver(msg);
 }
 
 /* ------------------------------- Attachments --------------------------- */
@@ -963,6 +986,10 @@ function addFiles(list){
       toast(`"${f.name}" is not a supported file type.`, { err: true });
       continue;
     }
+    if (!f.type){
+      toast(`"${f.name}" has an unknown file type.`, { err: true });
+      continue;
+    }
     S.pending.push(f);
   }
   renderPending();
@@ -977,6 +1004,7 @@ function renderPending(){
       const im = h('img');
       im.alt = '';
       im.src = URL.createObjectURL(f);
+      im.onload = () => URL.revokeObjectURL(im.src);
       p.append(im);
     } else p.append(icon('i-file'));
 
@@ -1011,18 +1039,22 @@ function updateSendState(){
 
 let typingOn = false, typingIdle, typingTick;
 function startTyping(){
-  if (!S.session) return;
+  if (!S.session || S.closed) return;
   const ping = () => Api.typing(S.session.id, true);
   if (!typingOn){ typingOn = true; ping(); }
   clearTimeout(typingIdle);
   typingIdle = setTimeout(stopTyping, CONFIG.TYPING_IDLE_MS);
-  clearInterval(typingTick);
-  typingTick = setInterval(ping, CONFIG.TYPING_REFRESH_MS);
+  if (!typingTick) typingTick = setInterval(ping, CONFIG.TYPING_REFRESH_MS);
 }
 function stopTyping(){
   clearTimeout(typingIdle);
   clearInterval(typingTick);
-  if (typingOn && S.session){ typingOn = false; Api.typing(S.session.id, false); }
+  typingTick = null;
+  if (typingOn && S.session){
+    typingOn = false;
+    if (!S.closed) Api.typing(S.session.id, false);
+  }
+  typingOn = false;
 }
 
 /* ------------------------------- Read + notifications ------------------ */
@@ -1033,7 +1065,7 @@ function setTitleBadge(n){
   document.title = n ? `(${n}) New message · ${baseTitle}` : baseTitle;
 }
 const markRead = debounce(() => {
-  if (!S.session || document.hidden || !document.hasFocus()) return;
+  if (!S.session || S.closed || document.hidden || !document.hasFocus()) return;
   const last = [...S.messages].reverse().find(m => m.sender === 'admin' && m.id != null);
   if (!last || last.id === S.lastReadSent) return;
   S.lastReadSent = last.id;
@@ -1046,6 +1078,7 @@ function beep(){
   if (!S.sound) return;
   try {
     audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
     const t = audioCtx.currentTime;
     const o = audioCtx.createOscillator();
     const g = audioCtx.createGain();
@@ -1064,12 +1097,12 @@ function notifyIncoming(){
 }
 
 /* ------------------------------- Realtime transport -------------------- */
+/* WebSocket first (server: /ws/chat), automatic fallback to polling. */
 const RT = {
   ws: null,
   pollTimer: null,
   hb: null,
   retry: 0,
-  wsFails: 0,
   reconnectTimer: null,
   stopped: true,
   wsOk: false,
@@ -1077,9 +1110,11 @@ const RT = {
   start(){
     this.stop();
     this.stopped = false;
-    this.wsFails = 0;
-    if (CONFIG.USE_WEBSOCKET && 'WebSocket' in window) this.connect();
-    else this.poll();
+    this.retry = 0;
+    if (CONFIG.USE_WEBSOCKET && 'WebSocket' in window) {
+      this.connect();
+      this.poll();                         // safety net until the socket is confirmed open
+    } else this.poll();
   },
   stop(){
     this.stopped = true;
@@ -1087,32 +1122,29 @@ const RT = {
     clearTimeout(this.reconnectTimer);
     clearInterval(this.hb);
     if (this.ws){
-      try { this.ws.onclose = null; this.ws.close(); } catch {}
+      try { this.ws.onopen = this.ws.onmessage = this.ws.onclose = this.ws.onerror = null; this.ws.close(); } catch {}
       this.ws = null;
     }
     this.wsOk = false;
   },
   url(){
-    const base = wsBase();
-    const sid = encodeURIComponent(S.session.id);
-    const tok = encodeURIComponent(S.session.token);
-    return `${base}/ws/chat?sessionId=${sid}&token=${tok}`;
+    return `${wsBase()}/ws/chat?sessionId=${encodeURIComponent(S.session.id)}&token=${encodeURIComponent(S.session.token)}`;
   },
   connect(){
     if (this.stopped || !S.session) return;
+    if (this.ws && this.ws.readyState <= 1) return;   // already connecting/open
     let ws;
     try { ws = new WebSocket(this.url()); }
-    catch { return this.fallback(); }
-
+    catch { return this.scheduleReconnect(); }
     this.ws = ws;
 
     ws.onopen = () => {
+      if (this.ws !== ws) return;
       this.wsOk = true;
       this.retry = 0;
-      this.wsFails = 0;
       clearTimeout(this.pollTimer);
       setConn(true);
-      sync();
+      sync();                              // catch up on anything missed while connecting
       clearInterval(this.hb);
       this.hb = setInterval(() => {
         try { ws.send(JSON.stringify({ type: 'ping' })); } catch {}
@@ -1122,20 +1154,28 @@ const RT = {
       try { handleEvent(JSON.parse(ev.data)); } catch {}
     };
     ws.onclose = () => {
+      if (this.ws !== ws) return;
+      this.ws = null;
       this.wsOk = false;
       clearInterval(this.hb);
-      if (!this.stopped) this.fallback();
+      if (this.stopped) return;
+      this.poll();                         // keep messages flowing while we reconnect
+      this.scheduleReconnect();
     };
     ws.onerror = () => { try { ws.close(); } catch {} };
   },
-  fallback(){
-    this.wsFails++;
-    if (this.wsFails < CONFIG.WS_FAILS_BEFORE_POLL_ONLY) this.poll();
-    else this.poll();
-
+  scheduleReconnect(){
+    if (this.stopped) return;
     const delay = Math.min(CONFIG.MAX_RECONNECT_MS, 1000 * 2 ** this.retry++) + Math.random() * 500;
     clearTimeout(this.reconnectTimer);
     this.reconnectTimer = setTimeout(() => this.connect(), delay);
+  },
+  /* Reconnect right now (tab visible again / network back). */
+  kick(){
+    if (this.stopped || this.wsOk || !CONFIG.USE_WEBSOCKET) return;
+    clearTimeout(this.reconnectTimer);
+    this.retry = 0;
+    this.connect();
   },
   poll(){
     clearTimeout(this.pollTimer);
@@ -1147,10 +1187,13 @@ const RT = {
   }
 };
 
+let syncing = false;
 async function sync(){
-  if (!S.session) return;
+  if (!S.session || S.closed || syncing) return;
+  syncing = true;
   try {
     const r = await Api.list(S.session.id, S.lastId);
+    if (!S.session) return;               // session ended while the request was in flight
     setConn(true);
     (r.messages || []).forEach(onServerMessage);
     (r.updates || []).forEach(u => applyStatus(u.id, null, u.status));
@@ -1165,6 +1208,8 @@ async function sync(){
     if (e.status === 401 || e.status === 404) return sessionLost();
     if (e.status === 410) return endLocally();
     setConn(false);
+  } finally {
+    syncing = false;
   }
 }
 
@@ -1172,8 +1217,8 @@ function handleEvent(ev){
   if (!ev || typeof ev.type !== 'string') return;
   switch (ev.type){
     case 'message':
+      if (ev.message && ev.message.sender === 'admin') S.adminTyping = false;
       onServerMessage(ev.message);
-      S.adminTyping = false;
       renderHead();
       break;
     case 'status':
@@ -1197,13 +1242,14 @@ function handleEvent(ev){
 /* ------------------------------- Session flow -------------------------- */
 function showIntro(){
   [el.messages, el.composer, el.ended, el.quick, el.endBtn, el.saveBtn, el.jumpBtn]
-    .forEach(x => x.hidden = true);
+    .forEach(x => { x.hidden = true; });
   el.intro.hidden = false;
   el.headSub.textContent = S.adminOnline ? "Online · we're here to help" : 'Send us a message';
   setBanner(S.online ? '' : "You're offline. Please reconnect to start a chat.", 'warn');
   el.avatar.classList.toggle('online', S.adminOnline);
 }
 function resetState(){
+  stopTyping();
   RT.stop();
   Api.token = null;
   Object.assign(S, {
@@ -1225,6 +1271,7 @@ function resetState(){
 function sessionLost(closed){
   resetState();
   showIntro();
+  prefillForm();
   toast(
     closed ? 'That conversation has ended. Please start a new chat.'
            : 'Your session expired. Please start a new chat.',
@@ -1234,6 +1281,7 @@ function sessionLost(closed){
 function endLocally(){
   if (S.closed) return;
   S.closed = true;
+  stopTyping();
   RT.stop();
   S.adminTyping = false;
   S.messages.push({ sender: 'system', text: 'This conversation has ended.', createdAt: nowISO() });
@@ -1243,6 +1291,8 @@ function endLocally(){
   el.endBtn.hidden = true;
   el.ended.hidden = false;
   el.headSub.textContent = 'Conversation ended';
+  el.avatar.classList.remove('online');
+  setBanner('', '');
   session.clear();
 }
 async function enterSession(sess, messages){
@@ -1252,11 +1302,13 @@ async function enterSession(sess, messages){
   S.messages = [];
   S.lastId = null;
 
-  (messages || []).forEach(m => { upsert(m); setLast(m.id); });
+  (messages || []).forEach(m => { if (!m.internal){ upsert(m); setLast(m.id); } });
   sortMessages();
 
   el.intro.hidden = true;
-  el.messages.hidden = el.composer.hidden = el.endBtn.hidden = false;
+  el.messages.hidden = false;
+  el.composer.hidden = false;
+  el.endBtn.hidden = false;
   el.ended.hidden = true;
   renderHead();
 
@@ -1299,20 +1351,21 @@ function validate(v){
   };
   chk('name',  v.name.trim().length < 2, 'Please enter your full name.');
   chk('email', !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email.trim()), 'Enter a valid email address.');
-  chk('phone', !!v.phone && !/^[+()\-.\s\d]{7,30}$/.test(v.phone.trim()), 'Enter a valid phone number.');
+  chk('phone', !!v.phone.trim() && !/^[+()\-.\s\d]{7,30}$/.test(v.phone.trim()), 'Enter a valid phone number.');
   chk('topic', !v.topic, 'Please choose a topic.');
   return ok;
 }
 el.startForm.addEventListener('submit', async e => {
   e.preventDefault();
+  if (el.startBtn.disabled) return;
   const fd = new FormData(el.startForm);
   if (fd.get('website')) return; // honeypot
   const v = {
-    name: fd.get('name') || '',
-    email: fd.get('email') || '',
-    phone: fd.get('phone') || '',
-    topic: fd.get('topic') || '',
-    message: (fd.get('message') || '').trim()
+    name: String(fd.get('name') || ''),
+    email: String(fd.get('email') || ''),
+    phone: String(fd.get('phone') || ''),
+    topic: String(fd.get('topic') || ''),
+    message: String(fd.get('message') || '').trim()
   };
   if (!validate(v)){
     const bad = $('.field.invalid input, .field.invalid select', el.startForm);
@@ -1325,9 +1378,15 @@ el.startForm.addEventListener('submit', async e => {
   const old = lbl.textContent;
   el.startBtn.disabled = true;
   lbl.textContent = 'Connecting…';
-  setBanner('Connecting to support…', 'warn');
 
   try {
+    // If the server is still waking up (Render cold start), wait for it first.
+    if (!S.serverReady){
+      setBanner('Waking up the server… this can take up to a minute on first load.', 'warn');
+      await (wakePromise || wakeServer());
+    }
+    setBanner('Connecting to support…', 'warn');
+
     const res = await Api.start({
       name: v.name.trim(),
       email: v.email.trim(),
@@ -1342,17 +1401,21 @@ el.startForm.addEventListener('submit', async e => {
         timezone: (Intl.DateTimeFormat().resolvedOptions() || {}).timeZone || ''
       }
     });
+    if (!res.sessionId || !res.token) throw new ApiError('Unexpected response from server.', 502);
 
     const sess = { id: res.sessionId, token: res.token, user: { name: v.name.trim(), email: v.email.trim() } };
     session.set(sess);
     ls.set(CONFIG.PROFILE_KEY, { name: v.name.trim(), email: v.email.trim(), phone: v.phone.trim() });
     if (res.admin) S.adminOnline = !!res.admin.online;
 
+    el.startForm.reset();
+    prefillForm();
     await enterSession(sess, res.messages);
     setBanner('', '');
   } catch (err){
     if (err.status === 429) toast('Too many attempts. Please try again shortly.', { err: true });
     else if (err.status === 0) toast("Can't reach the server. Check your connection and try again.", { err: true });
+    else if (err.status === 503) toast('The service is starting up. Please try again in a moment.', { err: true });
     else toast(err.message || "We couldn't start the chat. Please try again.", { err: true });
     setBanner('', '');
   } finally {
@@ -1433,7 +1496,7 @@ function paintSound(){
 paintSound();
 el.soundBtn.onclick = () => {
   S.sound = !S.sound;
-  try { localStorage.setItem(CONFIG.SOUND_KEY, S.sound ? '1' : '0'); } catch {}
+  lsRaw.set(CONFIG.SOUND_KEY, S.sound ? '1' : '0');
   paintSound();
   toast(S.sound ? 'Notification sound on' : 'Notification sound off');
 };
@@ -1444,7 +1507,7 @@ el.endBtn.onclick = () => endDlg.showModal();
 $('#endCancel').onclick = () => endDlg.close();
 $('#endConfirm').onclick = async () => {
   endDlg.close();
-  try { await Api.close(S.session.id); } catch {}
+  try { if (S.session) await Api.close(S.session.id); } catch {}
   endLocally();
 };
 $('#newChatBtn').onclick = () => {
@@ -1461,10 +1524,13 @@ window.addEventListener('online', () => {
   S.online = true;
   setConn(true);
   if (S.session && !S.closed){
+    RT.kick();
     sync();
     S.messages
       .filter(m => m.status === 'failed' && m.sender === 'user')
       .forEach(deliver);
+  } else if (!S.session){
+    setBanner('', '');
   }
 });
 window.addEventListener('offline', () => {
@@ -1475,7 +1541,7 @@ document.addEventListener('visibilitychange', () => {
   if (!document.hidden){
     setTitleBadge(0);
     markRead();
-    if (S.session) sync();
+    if (S.session && !S.closed){ RT.kick(); sync(); }
   }
 });
 window.addEventListener('focus', () => { setTitleBadge(0); markRead(); });
@@ -1508,31 +1574,55 @@ function renderContact(){
 }
 
 /* ------------------------------- Boot ---------------------------------- */
+let wakePromise = null;
+
+/* Pings /api/health until the server (and its database) answers. */
+function wakeServer(){
+  if (wakePromise) return wakePromise;
+  wakePromise = (async () => {
+    for (let i = 0; i < CONFIG.WAKE_ATTEMPTS; i++){
+      try {
+        await Api.health();
+        S.serverReady = true;
+        if (!S.session) setBanner('', '');
+        return true;
+      } catch {
+        if (i === 0 && !S.session) setBanner('Waking up the server… this can take up to a minute on first load.', 'warn');
+        await sleep(CONFIG.WAKE_GAP_MS);
+      }
+    }
+    setBanner("We couldn't reach the server. Please check your connection or refresh in a moment.", 'err');
+    wakePromise = null;                   // allow another attempt on the next submit
+    return false;
+  })();
+  return wakePromise;
+}
+
+async function loadStatus(){
+  try {
+    const st = await Api.status();
+    S.adminOnline = !!st.online;
+    if (st.hours){
+      CONFIG.COMPANY.hours = st.hours;
+      renderContact();
+    }
+    if (S.session) renderHead();
+    else showIntro();
+  } catch {
+    /* Non-fatal: the header just won't show the online dot. */
+  }
+}
+
 async function boot(){
   renderContact();
   autosize();
   updateSendState();
   prefillForm();
-  setConn(true);
+  showIntro();                            // form is usable straight away
 
-  /* Wake-up ping — best-effort, tolerant of cold starts. */
-  let woke = false;
-  try {
-    await Api.health();
-    woke = true;
-  } catch {
-    setBanner('Waking up the server… this can take up to 30 seconds on first load.', 'warn');
-    for (let i = 0; i < 6 && !woke; i++){
-      await sleep(5000);
-      try { await Api.health(); woke = true; } catch {}
-    }
-    if (!woke){
-      setBanner("We couldn't reach the server. Please refresh in a moment.", 'err');
-    }
-  }
-  if (woke) setBanner('', '');
+  const ready = await wakeServer();
 
-  /* Restore saved session if any. */
+  /* Restore a saved session, if any. */
   const saved = session.get();
   if (saved){
     Api.token = saved.token;
@@ -1546,32 +1636,24 @@ async function boot(){
       } else {
         S.adminOnline = !!(r.admin && r.admin.online);
         await enterSession(saved, r.messages);
+        setBanner('', '');
       }
     } catch (e){
-      resetState();
-      showIntro();
-      prefillForm();
-      if (![401, 404, 410].includes(e.status)){
-        setBanner("We couldn't reach the server. Please check your connection and try again.", 'err');
+      if ([401, 404, 410].includes(e.status)){
+        resetState();
+        showIntro();
+        prefillForm();
+      } else {
+        // Server unreachable: keep the saved session and let the user retry by refreshing.
+        S.session = null;
+        Api.token = null;
+        showIntro();
+        if (ready) setBanner("We couldn't restore your chat. Please refresh to try again.", 'err');
       }
     }
-  } else {
-    showIntro();
   }
 
-  /* Public status for online indicator + business hours. */
-  try {
-    const st = await Api.status();
-    S.adminOnline = !!st.online;
-    if (st.hours){
-      CONFIG.COMPANY.hours = st.hours;
-      renderContact();
-    }
-    renderHead();
-    if (!S.session) showIntro();
-  } catch {
-    /* Non-fatal — the header just won't show the online dot. */
-  }
+  if (ready) loadStatus();
 }
 
 boot();
